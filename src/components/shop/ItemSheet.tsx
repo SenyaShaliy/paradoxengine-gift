@@ -32,7 +32,7 @@ import { ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
 type Step = "details" | "gift" | "sent";
 
 export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () => void }) {
-  const { state, purchase } = useShop();
+  const { mode, state, purchase, shareGift } = useShop();
   const navigate = useNavigate();
 
   const [step, setStep] = useState<Step>("details");
@@ -42,6 +42,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
   const [anonymous, setAnonymous] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sentGift, setSentGift] = useState<Gift | null>(null);
+  const [busy, setBusy] = useState(false);
 
   // A fresh flow for every item that gets opened.
   const itemId = item?.id;
@@ -53,12 +54,25 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
     setAnonymous(false);
     setError(null);
     setSentGift(null);
+    setBusy(false);
   }, [itemId]);
 
   if (!item) return <Drawer open={false} />;
 
   const remaining = remainingOf(item, state.sold);
   const soldOut = remaining === 0;
+  const live = mode === "live";
+  const canBuy = (mode === "trial" || live) && !busy;
+  const paymentNote =
+    mode === "trial"
+      ? "Пробная покупка: оплата пока не подключена, деньги не списываются."
+      : live
+        ? "Оплата звёздами Telegram. Оплата TON появится позже."
+        : mode === "loading"
+          ? "Загружаем магазин…"
+          : mode === "guest"
+            ? "Чтобы купить, откройте магазин в Telegram."
+            : "Магазин временно недоступен, попробуйте позже.";
   const price = priceFor(item, currency) ?? item.priceStars;
   const priceNode =
     currency === "stars" ? (
@@ -67,9 +81,11 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
       <TonAmount value={price} className="text-primary-foreground" />
     );
 
-  function buyForMyself() {
+  async function buyForMyself() {
     if (!item) return;
-    const result = purchase({ itemId: item.id, currency, gift: null });
+    setBusy(true);
+    const result = await purchase({ itemId: item.id, currency, gift: null });
+    setBusy(false);
     if (!result.ok) {
       toast.error(result.error);
       return;
@@ -78,7 +94,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
     void navigate({ to: "/gift/$giftId", params: { giftId: result.gift.id } });
   }
 
-  function sendGift() {
+  async function sendGift() {
     if (!item) return;
     const details = { recipient, note, anonymous };
     const invalid = validateGift(details);
@@ -86,7 +102,9 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
       setError(invalid);
       return;
     }
-    const result = purchase({ itemId: item.id, currency, gift: details });
+    setBusy(true);
+    const result = await purchase({ itemId: item.id, currency, gift: details });
+    setBusy(false);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -150,25 +168,23 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 </a>
               )}
 
-              <CurrencyPicker item={item} currency={currency} onChange={setCurrency} />
+              <CurrencyPicker item={item} currency={currency} onChange={setCurrency} starsOnly={live} />
 
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <Button size="lg" variant="secondary" disabled={soldOut} onClick={() => setStep("gift")}>
+                <Button size="lg" variant="secondary" disabled={soldOut || !canBuy} onClick={() => setStep("gift")}>
                   <GiftIcon aria-hidden />
                   Подарить
                 </Button>
                 <Button
                   size="lg"
-                  disabled={soldOut}
-                  onClick={buyForMyself}
+                  disabled={soldOut || !canBuy}
+                  onClick={() => void buyForMyself()}
                   className="bg-gradient-primary shadow-neon"
                 >
                   Купить себе
                 </Button>
               </div>
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Пробная покупка: оплата пока не подключена, деньги не списываются.
-              </p>
+              <p className="mt-3 text-center text-xs text-muted-foreground">{paymentNote}</p>
             </>
           )}
 
@@ -185,7 +201,9 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 </button>
                 <DrawerTitle className="font-display text-xl">Подарить «{item.name}»</DrawerTitle>
                 <DrawerDescription>
-                  Получателю придёт сообщение с кнопкой «Открыть 🎁».
+                  {live
+                    ? "Подарок достанется только указанному получателю. Если он уже открывал бота, бот вручит подарок сам; иначе вы перешлёте ссылку."
+                    : "Получателю придёт сообщение с кнопкой «Открыть 🎁»."}
                 </DrawerDescription>
               </DrawerHeader>
 
@@ -193,7 +211,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 className="space-y-4"
                 onSubmit={(event) => {
                   event.preventDefault();
-                  sendGift();
+                  void sendGift();
                 }}
               >
                 <div className="space-y-1.5">
@@ -242,7 +260,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                   <Label htmlFor="gift-anonymous">Подарить анонимно</Label>
                 </div>
 
-                <CurrencyPicker item={item} currency={currency} onChange={setCurrency} />
+                <CurrencyPicker item={item} currency={currency} onChange={setCurrency} starsOnly={live} />
 
                 {error && (
                   <p role="alert" className="text-sm text-destructive">
@@ -250,12 +268,10 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                   </p>
                 )}
 
-                <Button type="submit" size="lg" className="w-full bg-gradient-primary shadow-neon">
+                <Button type="submit" size="lg" disabled={!canBuy} className="w-full bg-gradient-primary shadow-neon">
                   Подарить · {priceNode}
                 </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Пробная покупка: оплата пока не подключена, деньги не списываются.
-                </p>
+                <p className="text-center text-xs text-muted-foreground">{paymentNote}</p>
               </form>
             </>
           )}
@@ -263,10 +279,17 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
           {step === "sent" && sentGift && (
             <>
               <DrawerHeader className="px-0 text-center">
-                <DrawerTitle className="font-display text-xl">Пробный подарок оформлен</DrawerTitle>
+                <DrawerTitle className="font-display text-xl">
+                  {sentGift.delivery ? "Подарок оплачен" : "Пробный подарок оформлен"}
+                </DrawerTitle>
                 <DrawerDescription>
-                  Так сообщение увидит @{sentGift.recipient}. Отправка в Telegram заработает после
-                  подключения бота.
+                  {!sentGift.delivery
+                    ? `Так сообщение увидит @${sentGift.recipient}. Отправка в Telegram заработает после подключения бота.`
+                    : sentGift.delivery.byBot
+                      ? `Бот отправил это сообщение @${sentGift.recipient}.`
+                      : `Перешлите подарок @${sentGift.recipient}: бот не может написать первым тому, кто его ещё не открывал.${
+                          sentGift.anonymous ? " Имя в подарке скрыто, но сообщение придёт от вас." : ""
+                        }`}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="rounded-2xl rounded-bl-sm border bg-card p-4">
@@ -282,6 +305,15 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                   </Link>
                 </Button>
               </div>
+              {sentGift.delivery && !sentGift.delivery.byBot && (
+                <Button
+                  size="lg"
+                  className="mt-3 w-full bg-gradient-primary shadow-neon"
+                  onClick={() => shareGift(sentGift)}
+                >
+                  Переслать подарок
+                </Button>
+              )}
               <Button variant="ghost" className="mt-3 w-full" onClick={onClose}>
                 Вернуться на витрину
               </Button>
@@ -297,17 +329,21 @@ function CurrencyPicker({
   item,
   currency,
   onChange,
+  starsOnly = false,
 }: {
   item: Item;
   currency: Currency;
   onChange: (currency: Currency) => void;
+  /** Live payments take Stars only for now. */
+  starsOnly?: boolean;
 }) {
+  const showTon = item.priceTon !== null && !starsOnly;
   const option =
     "flex flex-col items-center gap-0.5 rounded-xl border bg-card px-3 py-2 text-sm aria-pressed:border-primary aria-pressed:bg-accent";
   return (
     <div className="mt-4">
       <p className="mb-1.5 text-xs text-muted-foreground">Способ оплаты</p>
-      <div className={cn("grid gap-2", item.priceTon !== null ? "grid-cols-2" : "grid-cols-1")}>
+      <div className={cn("grid gap-2", showTon ? "grid-cols-2" : "grid-cols-1")}>
         <button
           type="button"
           aria-pressed={currency === "stars"}
@@ -317,7 +353,7 @@ function CurrencyPicker({
           <span className="text-xs text-muted-foreground">Telegram Stars</span>
           <StarsAmount value={item.priceStars} />
         </button>
-        {item.priceTon !== null && (
+        {showTon && item.priceTon !== null && (
           <button
             type="button"
             aria-pressed={currency === "ton"}

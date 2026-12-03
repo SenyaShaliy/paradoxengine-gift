@@ -15,6 +15,8 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as CollectionCollectionIdRouteImport } from './routes/collection.$collectionId'
 import { Route as GiftGiftIdRouteImport } from './routes/gift.$giftId'
 import { Route as ApiPublicTonconnectManifestRouteImport } from './routes/api/public/tonconnect-manifest'
+import { Route as ApiPublicShopActionRouteImport } from './routes/api/public/shop.$action'
+import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +49,17 @@ const ApiPublicTonconnectManifestRoute =
     path: '/api/public/tonconnect-manifest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicShopActionRoute = ApiPublicShopActionRouteImport.update({
+  id: '/api/public/shop/$action',
+  path: '/api/public/shop/$action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTelegramWebhookRoute =
+  ApiPublicTelegramWebhookRouteImport.update({
+    id: '/api/public/telegram/webhook',
+    path: '/api/public/telegram/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -55,6 +68,8 @@ export interface FileRoutesByFullPath {
   '/collection/$collectionId': typeof CollectionCollectionIdRoute
   '/gift/$giftId': typeof GiftGiftIdRoute
   '/api/public/tonconnect-manifest': typeof ApiPublicTonconnectManifestRoute
+  '/api/public/shop/$action': typeof ApiPublicShopActionRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -63,6 +78,8 @@ export interface FileRoutesByTo {
   '/collection/$collectionId': typeof CollectionCollectionIdRoute
   '/gift/$giftId': typeof GiftGiftIdRoute
   '/api/public/tonconnect-manifest': typeof ApiPublicTonconnectManifestRoute
+  '/api/public/shop/$action': typeof ApiPublicShopActionRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -72,6 +89,8 @@ export interface FileRoutesById {
   '/collection/$collectionId': typeof CollectionCollectionIdRoute
   '/gift/$giftId': typeof GiftGiftIdRoute
   '/api/public/tonconnect-manifest': typeof ApiPublicTonconnectManifestRoute
+  '/api/public/shop/$action': typeof ApiPublicShopActionRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -82,6 +101,8 @@ export interface FileRouteTypes {
     | '/collection/$collectionId'
     | '/gift/$giftId'
     | '/api/public/tonconnect-manifest'
+    | '/api/public/shop/$action'
+    | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -90,6 +111,8 @@ export interface FileRouteTypes {
     | '/collection/$collectionId'
     | '/gift/$giftId'
     | '/api/public/tonconnect-manifest'
+    | '/api/public/shop/$action'
+    | '/api/public/telegram/webhook'
   id:
     | '__root__'
     | '/'
@@ -98,6 +121,8 @@ export interface FileRouteTypes {
     | '/collection/$collectionId'
     | '/gift/$giftId'
     | '/api/public/tonconnect-manifest'
+    | '/api/public/shop/$action'
+    | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,6 +132,8 @@ export interface RootRouteChildren {
   CollectionCollectionIdRoute: typeof CollectionCollectionIdRoute
   GiftGiftIdRoute: typeof GiftGiftIdRoute
   ApiPublicTonconnectManifestRoute: typeof ApiPublicTonconnectManifestRoute
+  ApiPublicShopActionRoute: typeof ApiPublicShopActionRoute
+  ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -153,6 +180,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTonconnectManifestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/shop/$action': {
+      id: '/api/public/shop/$action'
+      path: '/api/public/shop/$action'
+      fullPath: '/api/public/shop/$action'
+      preLoaderRoute: typeof ApiPublicShopActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/telegram/webhook': {
+      id: '/api/public/telegram/webhook'
+      path: '/api/public/telegram/webhook'
+      fullPath: '/api/public/telegram/webhook'
+      preLoaderRoute: typeof ApiPublicTelegramWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -163,6 +204,8 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionCollectionIdRoute: CollectionCollectionIdRoute,
   GiftGiftIdRoute: GiftGiftIdRoute,
   ApiPublicTonconnectManifestRoute: ApiPublicTonconnectManifestRoute,
+  ApiPublicShopActionRoute: ApiPublicShopActionRoute,
+  ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

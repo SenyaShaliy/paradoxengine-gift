@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   activateUsername,
   applyPurchase,
+  claimError,
+  giftForViewer,
+  giftTokenFromStartParam,
   pricedUsername,
   reservedSold,
   validateHandle,
@@ -12,6 +15,7 @@ import {
   validateGift,
   type PricedItem,
   type ShopState,
+  type StoredGift,
 } from "@/lib/shop-rules";
 
 const item: PricedItem = { id: "chip", edition: 25, priceStars: 350, priceTon: 1.2 };
@@ -135,5 +139,53 @@ describe("NFT usernames", () => {
     const chip = applyPurchase(rich(), { item, currency: "stars", senderName: "Я", giftId: "g1", gift: null });
     if (!chip.ok) throw new Error(chip.error);
     expect(activateUsername(chip.state, "g1").ok).toBe(false);
+  });
+});
+
+describe("paid gifts", () => {
+  const stored: StoredGift = {
+    id: "gift-1",
+    itemId: "chip",
+    serial: 3,
+    senderId: 100,
+    senderName: "Анна",
+    ownerId: null,
+    recipient: "Friend_One",
+    note: "С днём рождения!",
+    anonymous: true,
+    opened: false,
+    token: "abcdefghijklmnop012345",
+    delivered: false,
+  };
+  const link = "https://t.me/ShopBot/app";
+
+  it("hands a gift only to the recipient the sender named, whatever the letter case", () => {
+    expect(claimError(stored, { id: 200, username: "friend_one" })).toBeNull();
+    expect(claimError(stored, { id: 300, username: "stranger" })).not.toBeNull();
+    expect(claimError(stored, { id: 300, username: null })).not.toBeNull();
+  });
+
+  it("does not hand over a gift twice, nor back to its sender", () => {
+    expect(claimError({ ...stored, ownerId: 200 }, { id: 300, username: "friend_one" })).not.toBeNull();
+    expect(claimError(stored, { id: 100, username: "friend_one" })).not.toBeNull();
+  });
+
+  it("never shows the recipient who sent an anonymous gift", () => {
+    const seen = giftForViewer({ ...stored, ownerId: 200 }, 200, link);
+    expect(seen.direction).toBe("mine");
+    expect(JSON.stringify(seen)).not.toContain("Анна");
+    expect(seen.delivery).toBeNull();
+  });
+
+  it("gives the sender the link to forward until the gift is taken", () => {
+    const seen = giftForViewer(stored, 100, link);
+    expect(seen.direction).toBe("sent");
+    expect(seen.delivery).toEqual({ link: `${link}?startapp=gift_${stored.token}`, claimed: false, byBot: false });
+  });
+
+  it("reads the gift token from a gift link only", () => {
+    expect(giftTokenFromStartParam(`gift_${stored.token}`)).toBe(stored.token);
+    expect(giftTokenFromStartParam("promo_2026")).toBeNull();
+    expect(giftTokenFromStartParam(undefined)).toBeNull();
   });
 });

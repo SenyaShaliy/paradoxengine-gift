@@ -44,7 +44,7 @@ function Unboxing() {
       <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <h1 className="font-display text-2xl font-bold">Подарок не найден</h1>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-          В демо-режиме подарки хранятся только до перезагрузки страницы.
+          Его нет на вашей полке. Пробные подарки хранятся только до перезагрузки страницы.
         </p>
         <Button asChild className="mt-5 bg-gradient-primary shadow-neon">
           <Link to="/">
@@ -56,9 +56,11 @@ function Unboxing() {
   }
 
   const isPreview = gift.direction === "sent";
-  const title = isPreview
-    ? giftMessageText(gift.senderName, gift.anonymous)
-    : "Ваша покупка готова!";
+  // A gift someone gave me arrives with its recipient set; my own purchase has none.
+  const title =
+    isPreview || gift.recipient !== null
+      ? giftMessageText(gift.senderName, gift.anonymous)
+      : "Ваша покупка готова!";
 
   function open() {
     if (!gift) return;

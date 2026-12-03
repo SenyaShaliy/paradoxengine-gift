@@ -28,7 +28,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function Profile() {
-  const { state, userName, setActiveUsername } = useShop();
+  const { state, userName, setActiveUsername, shareGift } = useShop();
   const catalog = useCatalog();
   const [minting, setMinting] = useState<Item | null>(null);
 
@@ -97,9 +97,10 @@ function Profile() {
                           size="sm"
                           className="mt-3 bg-gradient-primary"
                           onClick={() => {
-                            const result = setActiveUsername(gift.id);
-                            if (result.ok) toast.success(`Теперь ваше имя — ${item.name}`);
-                            else toast.error(result.error);
+                            void setActiveUsername(gift.id).then((result) => {
+                              if (result.ok) toast.success(`Теперь ваше имя — ${item.name}`);
+                              else toast.error(result.error);
+                            });
                           }}
                         >
                           Сделать основным
@@ -150,7 +151,7 @@ function Profile() {
               return (
                 <li
                   key={gift.id}
-                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl border bg-card p-2.5"
+                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border bg-card p-2.5"
                 >
                   <ItemArt item={item} className="size-14 shrink-0 rounded-xl" />
                   <div className="min-w-0">
@@ -159,7 +160,21 @@ function Profile() {
                       для @{gift.recipient}
                       {gift.anonymous ? " · анонимно" : ""}
                     </p>
+                    {gift.delivery && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        {gift.delivery.claimed
+                          ? "Получен"
+                          : gift.delivery.byBot
+                            ? "Отправлен ботом, ждёт открытия"
+                            : "Ждёт пересылки"}
+                      </p>
+                    )}
                   </div>
+                  {gift.delivery && !gift.delivery.claimed && (
+                    <Button size="sm" variant="secondary" className="shrink-0" onClick={() => shareGift(gift)}>
+                      Переслать
+                    </Button>
+                  )}
                 </li>
               );
             })}

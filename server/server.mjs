@@ -1,7 +1,8 @@
 // ParadoxEngine Gift — the owner's own server. Stores the collections added in the app's
-// "Управление коллекциями" form and serves them to the storefront.
+// "Управление коллекциями" form and serves them to the storefront, and keeps the shop's
+// orders, paid gifts and chosen names for the storefront's bot (the /api/internal/shop routes).
 // No dependencies: Node.js 18+ is enough.  Start:  ADMIN_KEY=<long secret> node server.mjs
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, resolve } from "node:path";
@@ -11,6 +12,8 @@ const ADMIN_KEY = process.env.ADMIN_KEY ?? "";
 const DATA_FILE = resolve(process.env.DATA_FILE ?? "./data/collections.json");
 // The address the app is opened from, e.g. https://gift.example.com ("*" allows any site to read).
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN ?? "*";
+// Orders, paid gifts and chosen names; lives next to the catalog file.
+const SHOP_FILE = resolve(process.env.SHOP_FILE ?? `${dirname(DATA_FILE)}/shop.json`);
 const MAX_BODY = 2 * 1024 * 1024;
 const MAX_COLLECTIONS = 100;
 
@@ -43,6 +46,157 @@ function updateCollections(change) {
   });
   queue = run.catch(() => {});
   return run;
+}
+
+async function readShop() {
+  const empty = { orders: {}, gifts: [], activeHandles: {}, users: {} };
+  try {
+    return { ...empty, ...JSON.parse(await readFile(SHOP_FILE, "utf8")) };
+  } catch (error) {
+    if (error.code === "ENOENT") return empty;
+    throw error;
+  }
+}
+
+// One change at a time, through the same queue: two payments can never take the same last copy.
+function updateShop(change) {
+  const run = queue.then(async () => {
+    const shop = await readShop();
+    const result = change(shop);
+    await mkdir(dirname(SHOP_FILE), { recursive: true });
+    await writeFile(`${SHOP_FILE}.tmp`, JSON.stringify(shop));
+    await rename(`${SHOP_FILE}.tmp`, SHOP_FILE);
+    return result;
+  });
+  queue = run.catch(() => {});
+  return run;
+}
+
+const own = (object, key) => (Object.hasOwn(object, key) ? object[key] : undefined);
+const userId = (value) => Number.isSafeInteger(value) && value > 0;
+const ORDER_TTL = 24 * 60 * 60 * 1000;
+
+// Internal routes for the storefront's bot code. The caller is trusted (it holds ADMIN_KEY) and
+// has already applied the shop rules; this part only stores, and decides races atomically.
+async function shopApi(request, response, path, query) {
+  const body = request.method === "POST" ? JSON.parse((await readBody(request)) || "{}") : {};
+  const route = `${request.method} ${path}`;
+
+  if (route === "GET state") {
+    const user = Number(query.get("user")) || null;
+    const username = (query.get("username") ?? "").toLowerCase();
+    let shop = await readShop();
+    // Remember who has which username, so the bot can hand a gift to a user it already knows.
+    if (user && username && own(shop.users, username) !== user) {
+      await updateShop((fresh) => {
+        fresh.users[username] = user;
+        shop = fresh;
+      });
+    }
+    const sold = Object.create(null);
+    for (const gift of shop.gifts) sold[gift.itemId] = (sold[gift.itemId] ?? 0) + 1;
+    return send(response, 200, {
+      sold,
+      gifts: user ? shop.gifts.filter((g) => g.ownerId === user || g.senderId === user) : [],
+      activeHandle: user ? (own(shop.activeHandles, String(user)) ?? null) : null,
+      orderGiftId: own(shop.orders, query.get("order") ?? "")?.giftId ?? null,
+    });
+  }
+
+  if (route === "POST orders") {
+    const { gift } = body;
+    const giftOk =
+      gift === null ||
+      (typeof gift === "object" && text(gift.recipient, 64, 1) && text(gift.note, 400) && typeof gift.anonymous === "boolean");
+    const ok =
+      userId(body.userId) && text(body.userName, 200) && text(body.itemId, 120, 1) &&
+      (body.edition === null || (Number.isInteger(body.edition) && body.edition >= 1)) &&
+      Number.isInteger(body.priceStars) && body.priceStars >= 1 && giftOk;
+    if (!ok) return send(response, 400, { error: "invalid order" });
+    const id = randomUUID();
+    await updateShop((shop) => {
+      for (const [key, order] of Object.entries(shop.orders))
+        if (!order.giftId && Date.now() - order.createdAt > ORDER_TTL) delete shop.orders[key];
+      shop.orders[id] = {
+        userId: body.userId, userName: body.userName, itemId: body.itemId, edition: body.edition,
+        priceStars: body.priceStars, createdAt: Date.now(),
+        gift: gift && { recipient: gift.recipient, note: gift.note, anonymous: gift.anonymous },
+      };
+    });
+    return send(response, 200, { id });
+  }
+
+  const orderPath = path.match(/^orders\/([0-9a-f-]{36})(\/complete)?$/);
+  if (orderPath && request.method === "GET" && !orderPath[2]) {
+    const order = own((await readShop()).orders, orderPath[1]);
+    return order ? send(response, 200, { order }) : send(response, 404, { error: "not found" });
+  }
+  if (orderPath && request.method === "POST" && orderPath[2]) {
+    const result = await updateShop((shop) => {
+      const order = own(shop.orders, orderPath[1]);
+      if (!order) return { ok: false, reason: "not_found" };
+      const recipientId = order.gift ? (own(shop.users, order.gift.recipient.toLowerCase()) ?? null) : null;
+      if (order.giftId)
+        return { ok: true, fresh: false, recipientId, gift: shop.gifts.find((g) => g.id === order.giftId) };
+      const sold = shop.gifts.filter((g) => g.itemId === order.itemId).length;
+      if (order.edition !== null && sold >= order.edition) return { ok: false, reason: "sold_out" };
+      const gift = {
+        id: randomUUID(), orderId: orderPath[1], itemId: order.itemId,
+        serial: order.edition === null ? null : sold + 1,
+        senderId: order.userId, senderName: order.userName,
+        ownerId: order.gift ? null : order.userId,
+        recipient: order.gift ? order.gift.recipient : null,
+        note: order.gift ? order.gift.note : "", anonymous: order.gift ? order.gift.anonymous : false,
+        opened: false, token: order.gift ? randomBytes(16).toString("base64url") : null,
+        delivered: false, priceStars: order.priceStars,
+        chargeId: typeof body.chargeId === "string" ? body.chargeId : "", createdAt: Date.now(),
+      };
+      shop.gifts.unshift(gift);
+      order.giftId = gift.id;
+      return { ok: true, fresh: true, recipientId, gift };
+    });
+    return send(response, 200, result);
+  }
+
+  const tokenPath = path.match(/^gifts\/by-token\/([A-Za-z0-9_-]{16,48})$/);
+  if (tokenPath && request.method === "GET") {
+    const gift = (await readShop()).gifts.find((g) => g.token === tokenPath[1]);
+    return gift ? send(response, 200, { gift }) : send(response, 404, { error: "not found" });
+  }
+
+  if (route === "POST claim") {
+    if (!userId(body.userId) || !text(body.token, 48, 16)) return send(response, 400, { error: "invalid claim" });
+    const ok = await updateShop((shop) => {
+      const gift = shop.gifts.find((g) => g.token === body.token);
+      if (!gift || (gift.ownerId !== null && gift.ownerId !== body.userId)) return false;
+      gift.ownerId = body.userId;
+      return true;
+    });
+    return send(response, 200, { ok });
+  }
+
+  const giftPath = path.match(/^gifts\/([0-9a-f-]{36})$/);
+  if (giftPath && request.method === "POST") {
+    const ok = await updateShop((shop) => {
+      const gift = shop.gifts.find((g) => g.id === giftPath[1]);
+      if (!gift) return false;
+      // Only the owner unpacks a gift.
+      if (body.opened === true && gift.ownerId === body.userId) gift.opened = true;
+      if (body.delivered === true) gift.delivered = true;
+      return true;
+    });
+    return send(response, 200, { ok });
+  }
+
+  if (route === "POST active-handle") {
+    if (!userId(body.userId) || !text(body.handle, 32, 1)) return send(response, 400, { error: "invalid handle" });
+    await updateShop((shop) => {
+      shop.activeHandles[String(body.userId)] = body.handle;
+    });
+    return send(response, 200, { ok: true });
+  }
+
+  return send(response, 404, { error: "not found" });
 }
 
 const text = (value, max, min = 0) =>
@@ -129,12 +283,24 @@ function send(response, status, body) {
 
 const server = createServer(async (request, response) => {
   try {
-    const { pathname } = new URL(request.url ?? "/", "http://localhost");
+    const { pathname, searchParams } = new URL(request.url ?? "/", "http://localhost");
     if (request.method === "OPTIONS") return send(response, 204);
 
     if (request.method === "GET" && pathname === "/api/collections")
       return send(response, 200, await readCollections());
     if (request.method === "GET" && pathname === "/api/health") return send(response, 200, { ok: true });
+
+    if (pathname.startsWith("/api/internal/shop/")) {
+      // No attempt counter here: behind the proxy every caller shares one address, and
+      // blocking it would stop the shop itself. The long key is the protection.
+      if (!isAdmin(request)) return send(response, 401, { error: "unauthorized" });
+      try {
+        return await shopApi(request, response, pathname.slice("/api/internal/shop/".length), searchParams);
+      } catch (error) {
+        if (error instanceof SyntaxError) return send(response, 400, { error: "invalid json" });
+        throw error;
+      }
+    }
 
     const admin = pathname.match(/^\/api\/admin\/collections\/(c-[A-Za-z0-9_-]{48})$/);
     if (admin && (request.method === "PUT" || request.method === "DELETE")) {

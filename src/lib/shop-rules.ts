@@ -45,6 +45,8 @@ export interface Gift {
   anonymous: boolean;
   currency: Currency;
   opened: boolean;
+  /** How a paid gift reaches its recipient; null for trial purchases and for one's own items. */
+  delivery: GiftDelivery | null;
 }
 
 export interface ShopState {
@@ -147,6 +149,7 @@ export function applyPurchase(
     anonymous: gift ? gift.anonymous : false,
     currency,
     opened: false,
+    delivery: null,
   };
 
   return {
@@ -229,3 +232,96 @@ export function activateUsername(
   if (gift.direction !== "mine") return { ok: false, error: "Это имя принадлежит получателю подарка" };
   return { ok: true, state: { ...state, activeHandle: handle } };
 }
+
+// ---- Live shop: gifts as the owner's server stores them, once the Telegram bot is connected. ----
+
+export interface GiftDelivery {
+  /** Mini App link that opens the gift for its recipient. */
+  link: string;
+  /** The recipient has taken the gift. */
+  claimed: boolean;
+  /** The bot wrote to the recipient itself, so the sender has nothing to forward. */
+  byBot: boolean;
+}
+
+export interface StoredGift {
+  id: string;
+  itemId: string;
+  serial: number | null;
+  /** Telegram id of the buyer. */
+  senderId: number;
+  senderName: string;
+  /** Telegram id of the current owner; null while a gift waits for its recipient. */
+  ownerId: number | null;
+  recipient: string | null;
+  note: string;
+  anonymous: boolean;
+  opened: boolean;
+  /** Secret part of the gift link; null for a purchase made for oneself. */
+  token: string | null;
+  delivered: boolean;
+}
+
+export function giftLink(miniAppLink: string, token: string): string {
+  return `${miniAppLink}?startapp=gift_${token}`;
+}
+
+/** The gift token from the Mini App start parameter; null for any other parameter. */
+export function giftTokenFromStartParam(param: string | undefined): string | null {
+  const match = param?.match(/^gift_([A-Za-z0-9_-]{16,48})$/);
+  return match?.[1] ?? null;
+}
+
+/** Why this user may not take the gift; null when they may. */
+export function claimError(
+  gift: Pick<StoredGift, "senderId" | "ownerId" | "recipient">,
+  user: { id: number; username: string | null },
+): string | null {
+  if (gift.ownerId === user.id) return null;
+  if (gift.ownerId !== null) return "Этот подарок уже получен";
+  if (gift.senderId === user.id) return "Это ваш подарок другу — перешлите ссылку получателю";
+  if (gift.recipient === null) return "Это не подарок";
+  if (gift.recipient.toLowerCase() !== (user.username ?? "").toLowerCase()) {
+    return `Этот подарок предназначен @${gift.recipient}`;
+  }
+  return null;
+}
+
+/** What one user is allowed to see of a stored gift: an anonymous sender stays hidden. */
+export function giftForViewer(record: StoredGift, viewerId: number, miniAppLink: string): Gift {
+  const isSender = record.senderId === viewerId;
+  return {
+    id: record.id,
+    itemId: record.itemId,
+    serial: record.serial,
+    direction: record.ownerId === viewerId ? "mine" : "sent",
+    senderName: record.anonymous && !isSender ? "" : record.senderName,
+    recipient: record.recipient,
+    note: record.note,
+    anonymous: record.anonymous,
+    currency: "stars",
+    opened: record.opened,
+    delivery:
+      isSender && record.token !== null
+        ? {
+            link: giftLink(miniAppLink, record.token),
+            claimed: record.ownerId !== null,
+            byBot: record.delivered,
+          }
+        : null,
+  };
+}
+
+/** The shop as the server reports it to one visitor. */
+export type ShopSnapshot =
+  | { mode: "trial" }
+  | { mode: "guest"; sold: Record<string, number> }
+  | {
+      mode: "live";
+      sold: Record<string, number>;
+      gifts: Gift[];
+      activeHandle: string | null;
+      userName: string;
+      /** Gift created by the order asked about; null while its payment is not confirmed. */
+      orderGiftId: string | null;
+    };
