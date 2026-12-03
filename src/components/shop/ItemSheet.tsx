@@ -167,7 +167,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 </Button>
               </div>
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                Демо-оплата: сумма списывается с тестового баланса.
+                Пробная покупка: оплата пока не подключена, деньги не списываются.
               </p>
             </>
           )}
@@ -251,8 +251,11 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 )}
 
                 <Button type="submit" size="lg" className="w-full bg-gradient-primary shadow-neon">
-                  Оплатить и подарить · {priceNode}
+                  Подарить · {priceNode}
                 </Button>
+                <p className="text-center text-xs text-muted-foreground">
+                  Пробная покупка: оплата пока не подключена, деньги не списываются.
+                </p>
               </form>
             </>
           )}
@@ -260,7 +263,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
           {step === "sent" && sentGift && (
             <>
               <DrawerHeader className="px-0 text-center">
-                <DrawerTitle className="font-display text-xl">Подарок оплачен</DrawerTitle>
+                <DrawerTitle className="font-display text-xl">Пробный подарок оформлен</DrawerTitle>
                 <DrawerDescription>
                   Так сообщение увидит @{sentGift.recipient}. Отправка в Telegram заработает после
                   подключения бота.

@@ -22,6 +22,7 @@ import {
   type GiftDetails,
   type ShopState,
 } from "@/lib/shop-rules";
+import { fetchTonBalance } from "@/lib/ton-balance";
 
 declare global {
   interface Window {
@@ -36,9 +37,8 @@ declare global {
   }
 }
 
-// Demo balances: real Stars and TON payments arrive with the Telegram bot.
+// Purchases are trial ones until the Telegram bot takes real Stars and TON payments.
 const INITIAL_STATE: ShopState = {
-  balances: { stars: 5000, ton: 25 },
   sold: reservedSold(),
   gifts: [],
   activeHandle: null,
@@ -48,6 +48,8 @@ interface ShopContextValue {
   state: ShopState;
   userName: string;
   walletAddress: string | null;
+  /** Real balance of the connected wallet in TON; null while unknown or not connected. */
+  tonBalance: number | null;
   connectWallet: () => void;
   disconnectWallet: () => void;
   purchase: (input: {
@@ -121,6 +123,17 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const [tonBalance, setTonBalance] = useState<number | null>(null);
+  useEffect(() => {
+    setTonBalance(null);
+    if (!walletAddress) return;
+    const controller = new AbortController();
+    fetchTonBalance(walletAddress, controller.signal)
+      .then(setTonBalance)
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [walletAddress]);
+
   const connectWallet = useCallback(() => {
     const ui = tonRef.current;
     if (!ui) {
@@ -178,13 +191,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       state,
       userName,
       walletAddress,
+      tonBalance,
       connectWallet,
       disconnectWallet,
       purchase,
       markOpened,
       setActiveUsername,
     }),
-    [state, userName, walletAddress, connectWallet, disconnectWallet, purchase, markOpened, setActiveUsername],
+    [state, userName, walletAddress, tonBalance, connectWallet, disconnectWallet, purchase, markOpened, setActiveUsername],
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

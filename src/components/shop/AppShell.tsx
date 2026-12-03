@@ -3,14 +3,14 @@ import { BadgeCheck, Gift, Store, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useShop } from "@/hooks/use-shop";
-import { StarsAmount, TonAmount } from "./bits";
+import { TonAmount } from "./bits";
 
 function shortAddress(address: string) {
   return `${address.slice(0, 4)}…${address.slice(-4)}`;
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { state, walletAddress, connectWallet, disconnectWallet } = useShop();
+  const { state, walletAddress, tonBalance, connectWallet, disconnectWallet } = useShop();
   const pathname = useLocation({ select: (location) => location.pathname });
   const inShop = pathname === "/" || pathname.startsWith("/collection/");
 
@@ -38,17 +38,22 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <div
-              className="flex items-center gap-3 rounded-full border bg-card px-3 py-1.5 text-sm"
-              aria-label="Баланс"
-            >
-              <StarsAmount value={state.balances.stars} />
-              <span className="h-4 w-px bg-border" aria-hidden />
-              <TonAmount value={state.balances.ton} />
-            </div>
-            <span className="hidden truncate text-xs text-muted-foreground sm:inline">
-              Демо-баланс
-            </span>
+            {walletAddress ? (
+              <div
+                className="flex min-w-0 items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm"
+                aria-label="Баланс кошелька"
+              >
+                {tonBalance === null ? (
+                  <span className="text-muted-foreground">Баланс…</span>
+                ) : (
+                  <TonAmount value={tonBalance} />
+                )}
+              </div>
+            ) : (
+              <span className="truncate text-xs text-muted-foreground">
+                Подключите кошелёк TON
+              </span>
+            )}
           </div>
           {walletAddress ? (
             <button

@@ -16,7 +16,7 @@ import {
 
 const item: PricedItem = { id: "chip", edition: 25, priceStars: 350, priceTon: 1.2 };
 const pack: PricedItem = { id: "pack", edition: null, priceStars: 75, priceTon: null };
-const fresh = (): ShopState => ({ balances: { stars: 1000, ton: 5 }, sold: {}, gifts: [], activeHandle: null });
+const fresh = (): ShopState => ({ sold: {}, gifts: [], activeHandle: null });
 const gift = { recipient: "@friend_one", note: "С днём рождения!", anonymous: false };
 
 describe("gift note", () => {
@@ -50,19 +50,18 @@ describe("gift message", () => {
 });
 
 describe("purchase", () => {
-  it("charges Stars, takes one from the edition and puts the item in my collection", () => {
+  it("takes one from the edition and puts the item in my collection", () => {
     const result = applyPurchase(fresh(), { item, currency: "stars", senderName: "Я", giftId: "g1", gift: null });
     if (!result.ok) throw new Error(result.error);
-    expect(result.state.balances.stars).toBe(650);
     expect(result.state.sold["chip"]).toBe(1);
     expect(result.gift.direction).toBe("mine");
     expect(result.gift.serial).toBe(1);
   });
 
-  it("charges TON without float drift", () => {
+  it("records which currency a trial purchase was made in", () => {
     const result = applyPurchase(fresh(), { item, currency: "ton", senderName: "Я", giftId: "g1", gift: null });
     if (!result.ok) throw new Error(result.error);
-    expect(result.state.balances.ton).toBe(3.8);
+    expect(result.gift.currency).toBe("ton");
   });
 
   it("records a gift for the recipient without the @", () => {
@@ -70,11 +69,6 @@ describe("purchase", () => {
     if (!result.ok) throw new Error(result.error);
     expect(result.gift.direction).toBe("sent");
     expect(result.gift.recipient).toBe("friend_one");
-  });
-
-  it("refuses when the balance is too low", () => {
-    const state = { ...fresh(), balances: { stars: 100, ton: 0 } };
-    expect(applyPurchase(state, { item, currency: "stars", senderName: "Я", giftId: "g1", gift: null }).ok).toBe(false);
   });
 
   it("refuses when the edition is sold out", () => {
@@ -93,7 +87,7 @@ describe("NFT usernames", () => {
     if (!item) throw new Error(`not allowed: ${handle}`);
     return item;
   };
-  const rich = (): ShopState => ({ ...fresh(), balances: { stars: 100000, ton: 100 } });
+  const rich = fresh;
   const buy = (state: ShopState, handle: string, giftId: string, to: typeof gift | null = null) =>
     applyPurchase(state, { item: priced(handle), currency: "stars", senderName: "Я", giftId, gift: to });
 

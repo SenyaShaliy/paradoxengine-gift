@@ -48,7 +48,6 @@ export interface Gift {
 }
 
 export interface ShopState {
-  balances: Record<Currency, number>;
   /** Units sold per item id. */
   sold: Record<string, number>;
   gifts: Gift[];
@@ -133,12 +132,8 @@ export function applyPurchase(
     if (error) return { ok: false, error };
   }
 
-  if (state.balances[currency] < price) {
-    return {
-      ok: false,
-      error: currency === "stars" ? "Недостаточно звёзд" : "Недостаточно TON",
-    };
-  }
+  // Trial purchase: nothing is charged here. The real charge is the Telegram Stars invoice
+  // or the TON transfer, verified on the owner's server once the bot exists.
 
   const soldBefore = state.sold[item.id] ?? 0;
   const record: Gift = {
@@ -159,11 +154,6 @@ export function applyPurchase(
     gift: record,
     state: {
       ...state,
-      // Round to avoid float drift on TON amounts such as 1.2.
-      balances: {
-        ...state.balances,
-        [currency]: Math.round((state.balances[currency] - price) * 100) / 100,
-      },
       sold: { ...state.sold, [item.id]: soldBefore + 1 },
       gifts: [record, ...state.gifts],
     },
