@@ -15,8 +15,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const inShop = pathname === "/" || pathname.startsWith("/collection/");
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 pb-24">
-      <header className="sticky top-0 z-30 -mx-4 border-b bg-background/80 px-4 py-3 backdrop-blur-md">
+    <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 pb-[calc(6rem_+_var(--tg-bottom))]">
+      <header className="sticky top-0 z-30 -mx-4 border-b bg-background/80 px-4 pb-3 pt-[calc(0.75rem_+_var(--tg-top))] backdrop-blur-md">
         <div className="mb-2.5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <Link
             to="/"
@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="Разделы"
         className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/90 backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-md grid-cols-2">
+        <div className="mx-auto grid max-w-md grid-cols-2 pb-(--tg-bottom)">
           <Link
             to="/"
             aria-current={inShop ? "page" : undefined}

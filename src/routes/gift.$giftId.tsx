@@ -79,10 +79,10 @@ function Unboxing() {
   return (
     <div
       data-rarity={item.rarity}
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-10 text-center"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-[calc(2.5rem_+_var(--tg-top))] pb-[calc(2.5rem_+_var(--tg-bottom))] text-center"
     >
       {isPreview && (
-        <p className="absolute top-4 rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
+        <p className="absolute top-[calc(1rem_+_var(--tg-top))] rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground">
           Предпросмотр: так подарок увидит @{gift.recipient}
         </p>
       )}

@@ -99,7 +99,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()}>
       <DrawerContent data-rarity={item.rarity}>
-        <div className="mx-auto w-full max-w-md overflow-y-auto px-4 pb-6" style={{ maxHeight: "85vh" }}>
+        <div className="mx-auto w-full max-w-md overflow-y-auto px-4 pb-[calc(1.5rem_+_var(--tg-bottom))]" style={{ maxHeight: "calc(85vh - var(--tg-top))" }}>
           {step === "details" && (
             <>
               <div className="relative mx-auto mt-2 w-56">

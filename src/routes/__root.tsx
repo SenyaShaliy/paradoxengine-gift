@@ -140,7 +140,7 @@ function RootComponent() {
       <ShopProvider>
         <Outlet />
       </ShopProvider>
-      <Toaster theme="dark" position="top-center" />
+      <Toaster theme="dark" position="top-center" offset={{ top: "calc(24px + var(--tg-top))" }} mobileOffset={{ top: "calc(16px + var(--tg-top))" }} />
     </QueryClientProvider>
   );
 }
