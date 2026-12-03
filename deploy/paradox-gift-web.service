@@ -1,0 +1,21 @@
+[Unit]
+Description=ParadoxEngine Gift Web
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/paradoxengine-gift
+Environment=HOST=127.0.0.1
+Environment=PORT=8790
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/paradoxengine-gift/.output/server/index.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,237 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-stars: var(--stars);
+  --color-ton: var(--ton);
+  --color-rarity: var(--rarity);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* The app is dark-only (Telegram gift shop look), so :root and .dark share one palette. */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 1rem;
+  --background: oklch(0.14 0.035 285);
+  --foreground: oklch(0.97 0.01 285);
+  --card: oklch(0.2 0.045 285);
+  --card-foreground: oklch(0.97 0.01 285);
+  --popover: oklch(0.18 0.045 285);
+  --popover-foreground: oklch(0.97 0.01 285);
+  --primary: oklch(0.66 0.21 285);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.72 0.22 330);
+  --secondary: oklch(0.26 0.05 285);
+  --secondary-foreground: oklch(0.97 0.01 285);
+  --muted: oklch(0.24 0.04 285);
+  --muted-foreground: oklch(0.74 0.04 285);
+  --accent: oklch(0.3 0.07 285);
+  --accent-foreground: oklch(0.97 0.01 285);
+  --destructive: oklch(0.66 0.21 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.2 285);
+  --stars: oklch(0.85 0.16 85);
+  --ton: oklch(0.72 0.15 235);
+  --rarity-mythic: oklch(0.7 0.24 5);
+  --rarity-legendary: oklch(0.84 0.16 85);
+  --rarity-epic: oklch(0.7 0.22 310);
+  --rarity-rare: oklch(0.72 0.16 235);
+  --rarity-uncommon: oklch(0.78 0.17 155);
+  --rarity: var(--rarity-rare);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-neon: 0 0 24px -6px color-mix(in oklab, var(--primary) 70%, transparent);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.2 0.045 285);
+  --sidebar-foreground: oklch(0.97 0.01 285);
+  --sidebar-primary: oklch(0.66 0.21 285);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.3 0.07 285);
+  --sidebar-accent-foreground: oklch(0.97 0.01 285);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.2 285);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 70%),
+      radial-gradient(50rem 28rem at 100% 0%, color-mix(in oklab, var(--primary-glow) 18%, transparent), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  [data-rarity="Mythic"] { --rarity: var(--rarity-mythic); }
+  [data-rarity="Legendary"] { --rarity: var(--rarity-legendary); }
+  [data-rarity="Epic"] { --rarity: var(--rarity-epic); }
+  [data-rarity="Rare"] { --rarity: var(--rarity-rare); }
+  [data-rarity="Uncommon"] { --rarity: var(--rarity-uncommon); }
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility shadow-neon {
+  box-shadow: var(--shadow-neon);
+}
+
+/* Card lit by its rarity colour; --rx/--ry are set by the pointer for the 3D tilt. */
+@utility card-3d {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--rarity) 35%, transparent),
+    0 14px 30px -18px color-mix(in oklab, var(--rarity) 80%, transparent);
+  &:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--rarity) 70%, transparent),
+      0 18px 40px -14px var(--rarity);
+  }
+}
+
+@utility glow-rarity {
+  box-shadow: 0 0 60px -8px var(--rarity);
+}
+
+@utility animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@utility animate-shake {
+  animation: shake 0.45s ease-in-out infinite;
+}
+
+@utility animate-flash {
+  animation: flash 0.9s ease-out forwards;
+}
+
+@utility animate-reveal {
+  animation: reveal 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@utility animate-rays {
+  animation: rays 14s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateZ(30px); }
+  50% { transform: translateY(-6px) translateZ(30px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg) scale(1.04); }
+  25% { transform: rotate(-7deg) scale(1.08); }
+  75% { transform: rotate(7deg) scale(1.08); }
+}
+
+@keyframes flash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes reveal {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes rays {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-shake,
+  .animate-rays,
+  .animate-reveal {
+    animation: none;
+  }
+  .card-3d {
+    transform: none;
+  }
+}

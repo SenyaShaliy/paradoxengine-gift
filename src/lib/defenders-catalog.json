@@ -1,0 +1,866 @@
+[
+  {
+    "id": "def-01",
+    "name": "Мотострелок — Мотострелковые войска",
+    "description": "Основа любой операции. Мотострелок первым входит туда, где остальным ещё только предстоит оказаться, и держит рубеж до конца. Шлем 6Б47 «Ратник», цифровая флора и АК-12 с коллиматором — рабочий набор человека, на котором стоит фронт. Девиз: «Пехота не отступает».",
+    "image": "https://cache.tonapi.io/imgproxy/uKht8C29av47WnKKrFCzdA65_ivi2ukm0IIQJ8f62BI/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIwLnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter0.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Мотострелковые войска"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12 с коллиматором"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Комплект «Ратник», цифровая флора"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем 6Б47"
+      },
+      {
+        "label": "Девиз",
+        "value": "Пехота не отступает"
+      },
+      {
+        "label": "Боец",
+        "value": "01/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQC4mr80YetPl06nqIdI7En0WDhDFWAGbQRr7NDIphe-P3r3"
+  },
+  {
+    "id": "def-02",
+    "name": "ВДВ — Воздушно-десантные войска",
+    "description": "Десантник приходит с неба и начинает бой там, где его не ждут. Небесно-голубой берет, полосатая тельняшка и парашют за спиной — его визитная карточка, АК-12 — последний аргумент. Девиз: «Никто, кроме нас».",
+    "image": "https://cache.tonapi.io/imgproxy/LdnXxRHLRJVMxC_QGHpoTCiaThi3I3e4cAw05zEzRRE/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxLnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter1.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Воздушно-десантные войска"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Тельняшка, парашютная система"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Небесно-голубой берет"
+      },
+      {
+        "label": "Девиз",
+        "value": "Никто, кроме нас"
+      },
+      {
+        "label": "Боец",
+        "value": "02/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQCs0RifPQKhzC5UiDWv4PSvZkdFUJxZodgP5HllkY5qcKAg"
+  },
+  {
+    "id": "def-03",
+    "name": "Морская пехота — Морская пехота ВМФ",
+    "description": "«Чёрные береты» берут берег с воды и удерживают его до подхода основных сил. Золотой якорь на берете, тёмная тельняшка и бесшумный АС «Вал» — тихая работа на самой кромке прибоя. Девиз: «Там, где мы, — там победа».",
+    "image": "https://cache.tonapi.io/imgproxy/ambytUS70b8yyF22SLJkld-IRkvP-rgv9rZ5PBkTJKQ/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIyLnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter2.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Морская пехота ВМФ"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Бесшумный автомат АС «Вал»"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Тёмная тельняшка, чёрная форма"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Чёрный берет с золотым якорем"
+      },
+      {
+        "label": "Девиз",
+        "value": "Там, где мы, — там победа"
+      },
+      {
+        "label": "Боец",
+        "value": "03/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAQzZDI8w0RaxAapbH4UZgKNcXlv5v8qjdDqA-GC_BuVvtv"
+  },
+  {
+    "id": "def-04",
+    "name": "Спецназ (ССО) — Силы специальных операций",
+    "description": "Его лица не знает никто, а результат работы видят все. Оператор ССО действует ночью: безухий шлем с ПНВ, балаклава и бесшумный «Винторез» для задач, о которых не пишут в сводках. Девиз: «Пришёл. Увидел. Исчез».",
+    "image": "https://cache.tonapi.io/imgproxy/uADiQARnOh2w23Eb2oXziyYqZFUzBOFlpnC5JaNcYMs/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIzLnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter3.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Силы специальных операций"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Винтовка ВСС «Винторез»"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Балаклава, прибор ночного видения"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Безухий тактический шлем с ПНВ"
+      },
+      {
+        "label": "Девиз",
+        "value": "Пришёл. Увидел. Исчез"
+      },
+      {
+        "label": "Боец",
+        "value": "04/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAEyIPaULHQhETsi3nQjrYAUhbj3Fd5fpaYOOrx1lktk-i3"
+  },
+  {
+    "id": "def-05",
+    "name": "ВКС (Лётчик) — Воздушно-космические силы",
+    "description": "Лётчик держит небо чистым на сверхзвуке. Шлем ЗШ-7 с поднятым тёмным забралом, лётный комбинезон и компактный ПП-2000 на случай, если придётся работать уже на земле. Девиз: «Небо — наш дом».",
+    "image": "https://cache.tonapi.io/imgproxy/oIH2qBTi5yacyaQxO7TV1itSwpMUXfPTJpccRW4zNyI/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI0LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter4.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Воздушно-космические силы"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Пистолет-пулемёт ПП-2000"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Лётный комбинезон"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Гермошлем ЗШ-7 с поднятым забралом"
+      },
+      {
+        "label": "Девиз",
+        "value": "Небо — наш дом"
+      },
+      {
+        "label": "Боец",
+        "value": "05/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQDIV5smmqJWQpUa0YyST2af9zXHre2mEThyI07u1KjueeO1"
+  },
+  {
+    "id": "def-06",
+    "name": "Танкист — Танковые войска",
+    "description": "Хозяин сорока шести тонн брони. Шлемофон ТШ-4, огнестойкий комплект «Ковбой» и короткий АКС-74У, который помещается в тесной башне. Где проходит танкист — там открыта дорога остальным. Девиз: «Броня крепка».",
+    "image": "https://cache.tonapi.io/imgproxy/174lBLJZzb7znMb1dcIHQ6PJakaIh_5IQfk-igVDZyY/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI1LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter5.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Танковые войска"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АКС-74У"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Огнестойкий комбинезон 6Б48 «Ковбой»"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлемофон ТШ-4"
+      },
+      {
+        "label": "Девиз",
+        "value": "Броня крепка"
+      },
+      {
+        "label": "Боец",
+        "value": "06/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQD_Of5eEvMWIqPORjOMOlT8EnzFUMN2Hcj7xa3sZp-VydaB"
+  },
+  {
+    "id": "def-07",
+    "name": "Снайпер — Снайперские подразделения",
+    "description": "Его не видно, пока он сам этого не захочет. Маскхалат «Леший» превращает снайпера в часть леса, а винтовка Чукавина с оптикой решает задачу одним точным выстрелом. Девиз: «Один выстрел — одна цель».",
+    "image": "https://cache.tonapi.io/imgproxy/EV7F41xDguZhvknODEg-BF-rYq2_nRL0QGAK3Mv9vaA/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI2LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter6.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Снайперские подразделения"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Снайперская винтовка СВЧ Чукавина"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Маскхалат «Леший», оптический прицел"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Капюшон маскхалата «Леший»"
+      },
+      {
+        "label": "Девиз",
+        "value": "Один выстрел — одна цель"
+      },
+      {
+        "label": "Боец",
+        "value": "07/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQCnhoI7JDeMC69aWxKPTVk_48e_LCwonMlN5Fj3R5pUymPJ"
+  },
+  {
+    "id": "def-08",
+    "name": "Сапёр — Инженерные войска",
+    "description": "Сапёр идёт первым и ошибается один раз. Штурмовой костюм ОВР-3Ш с прозрачным забралом, миноискатель в руке и «Грач» в кобуре — он расчищает путь для всех, кто пойдёт следом. Девиз: «Без нас — никто».",
+    "image": "https://cache.tonapi.io/imgproxy/XgLsXSrMw5a8AzXADbu38u9mIfzIXN_d5PnXwteGrPM/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI3LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter7.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Инженерные войска"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Пистолет «Грач»"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Штурмовой комплекс ОВР-3Ш, миноискатель"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем ОВР-3Ш с прозрачным забралом"
+      },
+      {
+        "label": "Девиз",
+        "value": "Без нас — никто"
+      },
+      {
+        "label": "Боец",
+        "value": "08/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAryZP21K6HvhHQStdeeFrPO4ty_duzlLfqiBlAqZvl7_ik"
+  },
+  {
+    "id": "def-09",
+    "name": "Огнемётчик (РХБЗ) — Войска РХБ защиты",
+    "description": "Боец войск радиационной, химической и биологической защиты. За стёклами противогаза ПМК-4 — спокойный взгляд, за плечом — термобарический «Шмель», после которого укрепления перестают быть укреплениями. Девиз: «Огонь решает всё».",
+    "image": "https://cache.tonapi.io/imgproxy/ATh-vLMWO48F_l4OCRuYFzeYUpixc5g3rf_WC6gC4vc/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI4LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter8.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войска РХБ защиты"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Реактивный огнемёт РПО-А «Шмель»"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Защитный костюм РХБЗ"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Противогаз ПМК-4"
+      },
+      {
+        "label": "Девиз",
+        "value": "Огонь решает всё"
+      },
+      {
+        "label": "Боец",
+        "value": "09/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAyZfOW0wTLUJb_hek2UsJHZb8EdLHEm5bcMPggxwaFA7rn"
+  },
+  {
+    "id": "def-10",
+    "name": "Артиллерист — Ракетные войска и артиллерия",
+    "description": "Он не видит цель, но всегда в неё попадает. Активные наушники, защитные очки, лазерный дальномер для точных координат и АК-74М для ближнего боя. Его команда «Огонь!» слышна за километры. Девиз: «Артиллерия — бог войны».",
+    "image": "https://cache.tonapi.io/imgproxy/e18VC10tlY11x99OjtHru7tNqJgKnTkqWzHiuavgkLE/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXI5LnBuZw.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter9.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Ракетные войска и артиллерия"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-74М"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Защитные очки, лазерный дальномер"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Активные наушники"
+      },
+      {
+        "label": "Девиз",
+        "value": "Артиллерия — бог войны"
+      },
+      {
+        "label": "Боец",
+        "value": "10/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQDSAY2hKlMKzP-8nxIaR9SnaW4rZuGEuHDpNH4eS4NiC0J_"
+  },
+  {
+    "id": "def-11",
+    "name": "Ракетчик (РВСН) — Ракетные войска стратегического назначения",
+    "description": "Самая спокойная профессия с самой большой ответственностью. Полевая форма, тактический терминал пуска и ПЛ-15 в кобуре. Пока ракетчик на дежурстве, остальные могут спать. Девиз: «После нас — тишина».",
+    "image": "https://cache.tonapi.io/imgproxy/gRZW2GGf9VKLVzrixq75CTdWNtuw303fVUINkeIkQcg/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxMC5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter10.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Ракетные войска стратегического назначения"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Пистолет ПЛ-15"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Полевая форма, тактический терминал пуска"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Полевое кепи"
+      },
+      {
+        "label": "Девиз",
+        "value": "После нас — тишина"
+      },
+      {
+        "label": "Боец",
+        "value": "11/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQCx3ARW2F8a0frTtBJBnWM0HhAEZbkd78yAcorJhb0eDGlF"
+  },
+  {
+    "id": "def-12",
+    "name": "Связист — Войска связи",
+    "description": "Без него не работает никто. Тактическая гарнитура, цифровая радиостанция «Азарт» с антенной и АК-12 на груди. Связист держит на одной частоте всех — от мотострелка до ракетчика. Девиз: «Связь — нерв армии».",
+    "image": "https://cache.tonapi.io/imgproxy/hw04zRbn-HiH79nUhszKx5ch5guxngw3mskBm-I9u20/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxMS5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter11.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войска связи"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Цифровая радиостанция «Азарт» с антенной"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Тактическая гарнитура"
+      },
+      {
+        "label": "Девиз",
+        "value": "Связь — нерв армии"
+      },
+      {
+        "label": "Боец",
+        "value": "12/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQBzysKl-IV_AqRhptHjBvKRHjq309I13QL-xuax7CJXrAKZ"
+  },
+  {
+    "id": "def-13",
+    "name": "ПВО (Зенитчик) — Войска противовоздушной обороны",
+    "description": "Зенитчик смотрит вверх, когда остальные смотрят вперёд. На плече — переносной комплекс «Верба», в голове — секунды до пуска. Всё, что летит без спроса, обратно не возвращается. Девиз: «Небо на замке».",
+    "image": "https://cache.tonapi.io/imgproxy/GXfsKXZWtZz3q-4l0HH_Cv6BgrP75GEBPdG4hkauRkw/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxMi5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter12.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войска противовоздушной обороны"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "ПЗРК «Верба»"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Полевая форма, шлем с очками"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем 6Б47 с защитными очками"
+      },
+      {
+        "label": "Девиз",
+        "value": "Небо на замке"
+      },
+      {
+        "label": "Боец",
+        "value": "13/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQCNhpuavpRnbM7RDit4LVdS54SLdK2dI_VZVdSf6fO7BvDu"
+  },
+  {
+    "id": "def-14",
+    "name": "Подводник — Подводные силы ВМФ",
+    "description": "Месяцы без солнца и сотни метров воды над головой. Чёрная пилотка, синий комбинезон и дыхательный аппарат на поясе — форма людей, о чьей службе узнают только по результату. Девиз: «Глубина любит сильных».",
+    "image": "https://cache.tonapi.io/imgproxy/RaMZO95IGHNTSHS_HYDtZjg3_yaknx2uvVTIjPq5xNY/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxMy5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter13.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Подводные силы ВМФ"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Пистолет ПММ"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Рабочий комбинезон РБ, дыхательный аппарат"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Чёрная пилотка подводника"
+      },
+      {
+        "label": "Девиз",
+        "value": "Глубина любит сильных"
+      },
+      {
+        "label": "Боец",
+        "value": "14/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQD125cBwUAfCT0ttK152YZepUegalKLwC18twsNeot-FB9R"
+  },
+  {
+    "id": "def-15",
+    "name": "Разведчик — Войсковая разведка",
+    "description": "Разведчик уходит раньше всех и возвращается с тем, чего у штаба ещё нет, — с правдой о противнике. Панама, боевой грим, бинокль и АК-12 с глушителем: тихо пришёл, тихо ушёл. Девиз: «Выше нас только звёзды».",
+    "image": "https://cache.tonapi.io/imgproxy/7HWIT-2U37VKAttLk-ctAzOXhm_s1hXc8SRe_YPWDr0/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxNC5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter14.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войсковая разведка"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12 с глушителем"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Облегчённый жилет, бинокль, грим"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Панама цвета флоры"
+      },
+      {
+        "label": "Девиз",
+        "value": "Выше нас только звёзды"
+      },
+      {
+        "label": "Боец",
+        "value": "15/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQBynzls6JPxca6UuK9jk0eD6InZK1i5Y84M0at56zb2_da_"
+  },
+  {
+    "id": "def-16",
+    "name": "Оператор БПЛА — Войска беспилотных систем",
+    "description": "Новая профессия нового поля боя. FPV-очки на лбу, пульт в руках и дрон над плечом: оператор видит дальше бинокля и достаёт туда, куда не доедет броня. Девиз: «Вижу цель — веду».",
+    "image": "https://cache.tonapi.io/imgproxy/1ljBd9sapEhZbLy4mn3-twtpuFs8shKKsXJgp3-t-Es/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxNS5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter15.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войска беспилотных систем"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12"
+      },
+      {
+        "label": "Экипировка",
+        "value": "FPV-очки, пульт управления, квадрокоптер"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Кепка с FPV-очками"
+      },
+      {
+        "label": "Девиз",
+        "value": "Вижу цель — веду"
+      },
+      {
+        "label": "Боец",
+        "value": "16/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQC9fW_1dykWgsH1QJpwOgGvZQvuxJBFAX30H8oSEXinRJ-S"
+  },
+  {
+    "id": "def-17",
+    "name": "Военный медик — Медицинская служба",
+    "description": "Он бежит туда, откуда остальные выносят раненых. Рюкзак с красным крестом, жгуты на жилете и спокойный голос — медик воюет за каждую минуту «золотого часа». Девиз: «Жизнь — превыше всего».",
+    "image": "https://cache.tonapi.io/imgproxy/-UWR5JQoc4q651jarwv2xR-F6hhBJR6Cy7itBgtVMoA/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxNi5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter16.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Медицинская служба"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-74М"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Медицинский рюкзак, жгуты, аптечка"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем с красным крестом"
+      },
+      {
+        "label": "Девиз",
+        "value": "Жизнь — превыше всего"
+      },
+      {
+        "label": "Боец",
+        "value": "17/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQCOWpCg6sbV0HS-k_qgeY2LZ2dIfZIjkzDIo2pnD1fgUehP"
+  },
+  {
+    "id": "def-18",
+    "name": "Специалист РЭБ — Войска радиоэлектронной борьбы",
+    "description": "Его оружие не видно и не слышно. Ранец с антеннами и антидроновое ружьё глушат связь, сбивают с курса дроны и оставляют противника слепым и глухим. Девиз: «Эфир под контролем».",
+    "image": "https://cache.tonapi.io/imgproxy/HHtNR36kGG0feLMMy45PLb2wxSmLc80xezHtMttmeQU/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxNy5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter17.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Войска радиоэлектронной борьбы"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Антидроновое ружьё"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Ранец с антеннами, гарнитура"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Полевое кепи с гарнитурой"
+      },
+      {
+        "label": "Девиз",
+        "value": "Эфир под контролем"
+      },
+      {
+        "label": "Боец",
+        "value": "18/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAGQ3lmUHeUUu4iB1W_5CgzauWfB_H2HfwQpw3pnaea3KeR"
+  },
+  {
+    "id": "def-19",
+    "name": "Вертолётчик — Армейская авиация",
+    "description": "Армейская авиация ходит над самыми верхушками деревьев. Шлем ЗШ-7В, песочный комбинезон и короткий АКС-74У — вертолётчик привозит своих и прикрывает их огнём с неба. Девиз: «Работаем на предельно малых».",
+    "image": "https://cache.tonapi.io/imgproxy/28C9snf3Ux_gGEH6cpwylhjO7R2uaIdHPyHxy4Ibr3c/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxOC5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter18.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Армейская авиация"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АКС-74У"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Лётный комбинезон, разгрузочный жилет НАЗ"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем ЗШ-7В с поднятым забралом"
+      },
+      {
+        "label": "Девиз",
+        "value": "Работаем на предельно малых"
+      },
+      {
+        "label": "Боец",
+        "value": "19/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAxX1TaWA7AvaX2HMkXTZm1S2K_spKAb82EtUR5WbHFeGGw"
+  },
+  {
+    "id": "def-20",
+    "name": "Военная полиция — Военная полиция",
+    "description": "Красный берет виден издалека — и это правильно. Военная полиция держит дисциплину, охраняет колонны и объекты и напоминает: порядок — тоже оружие. Девиз: «Закон и порядок».",
+    "image": "https://cache.tonapi.io/imgproxy/t_jRcfpVl_bABE9HxSPc4kvm1efKtitCAwHV3HxfUSM/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIxOS5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter19.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Военная полиция"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Пистолет Ярыгина"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Чёрная форма, бронежилет, нарукавная повязка"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Красный берет"
+      },
+      {
+        "label": "Девиз",
+        "value": "Закон и порядок"
+      },
+      {
+        "label": "Боец",
+        "value": "20/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQAEJwlJxhh-InUEx_jJy2tGcGstXW-9cacSLZwBNixUxD4Y"
+  },
+  {
+    "id": "def-21",
+    "name": "Горный стрелок — Горные мотострелковые бригады",
+    "description": "Там, где кончаются дороги, начинается его работа. Верёвка через плечо, ледоруб на рюкзаке и СВД — горный стрелок воюет на высоте, где не хватает воздуха, но хватает характера. Девиз: «Выше гор только мы».",
+    "image": "https://cache.tonapi.io/imgproxy/INV8RqBWBY_FJSoGEbpRyE3OWLaA5jAlOmvhepV5-lc/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIyMC5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter20.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Горные мотострелковые бригады"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Снайперская винтовка СВД"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Альпинистская верёвка, ледоруб, карабины"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Горный шлем с очками"
+      },
+      {
+        "label": "Девиз",
+        "value": "Выше гор только мы"
+      },
+      {
+        "label": "Боец",
+        "value": "21/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQDINC5kFG2LOgJP9_qPTk9BrhuXHs4dFSLSBn_qbDz8pL60"
+  },
+  {
+    "id": "def-22",
+    "name": "Арктический стрелок — Арктические мотострелковые бригады",
+    "description": "Минус пятьдесят — рабочая температура. Белый маскхалат, лыжи за спиной и обмотанный белой лентой АК-12: арктический стрелок держит самую холодную границу страны. Девиз: «Север помнит».",
+    "image": "https://cache.tonapi.io/imgproxy/1fnIwHcdb9D9Nc7IbHs-Vlt4NwWxWuK_BxkhYY1Pruk/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIyMS5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter21.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Арктические мотострелковые бригады"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат АК-12 в белой маскировке"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Белый зимний маскхалат, лыжи"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Меховой капюшон с лыжными очками"
+      },
+      {
+        "label": "Девиз",
+        "value": "Север помнит"
+      },
+      {
+        "label": "Боец",
+        "value": "22/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQC9GB-0cTzBDhuogWIrAAE2MVWjqIfbor9F6PB_kgqbvSKq"
+  },
+  {
+    "id": "def-23",
+    "name": "Боевой пловец — Подразделения спецназначения ВМФ",
+    "description": "Он приходит из воды и в неё же уходит. Чёрный гидрокостюм, аппарат замкнутого цикла без пузырей и автомат АДС, который стреляет и под водой, и на суше. Девиз: «Из глубины — без следа».",
+    "image": "https://cache.tonapi.io/imgproxy/-DzPbKaS8NedWg9Z0kdYXY4V0eLWVK8KoB6etISj-4o/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIyMi5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter22.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Подразделения спецназначения ВМФ"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Автомат двухсредный АДС"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Гидрокостюм, дыхательный аппарат, ласты"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Маска для погружений"
+      },
+      {
+        "label": "Девиз",
+        "value": "Из глубины — без следа"
+      },
+      {
+        "label": "Боец",
+        "value": "23/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQABfexMhAki4NHaUWN6rX0idKwRmmhY_XR_sMmi-IfbVLFv"
+  },
+  {
+    "id": "def-24",
+    "name": "Гранатомётчик — Мотострелковые войска",
+    "description": "Один выстрел — одна бронемашина. РПГ-7 на плече и ранец с запасными выстрелами за спиной: гранатомётчик выходит против техники в одиночку и побеждает. Девиз: «Броню — в клочья».",
+    "image": "https://cache.tonapi.io/imgproxy/KANe9Bcko62hIEF917RvGz9tcqwa81ckxHlm9TDTwcg/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2IvYy82YjEwNzFkZjEwM2I4MGIxMjAyYTg5NzQvdXBsb2FkLWNvbnRlbnQvRVFEa09CSFpmQ1J2ZXBsRmVSWHdZOS00RWFtemU0bERmQlNFTEx6OUk5Z3BoeGxPL2ZpZ2h0ZXIyMy5wbmc.webp",
+    "imageFull": "https://s.getgems.io/nft/b/c/6b1071df103b80b1202a8974/upload-content/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/fighter23.png",
+    "rarity": "Rare",
+    "edition": 25,
+    "attributes": [
+      {
+        "label": "Род войск",
+        "value": "Мотострелковые войска"
+      },
+      {
+        "label": "Основное оружие",
+        "value": "Гранатомёт РПГ-7"
+      },
+      {
+        "label": "Экипировка",
+        "value": "Бронежилет, ранец с выстрелами"
+      },
+      {
+        "label": "Головной убор",
+        "value": "Шлем 6Б47"
+      },
+      {
+        "label": "Девиз",
+        "value": "Броню — в клочья"
+      },
+      {
+        "label": "Боец",
+        "value": "24/24"
+      }
+    ],
+    "getgemsUrl": "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO/EQARbw_r0oTH-JLALA003pjlXqb8leo9LGv18BaAIoOhrabr"
+  }
+]
