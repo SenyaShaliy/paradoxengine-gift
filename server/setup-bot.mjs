@@ -10,13 +10,24 @@ if (!token || !origin.startsWith("https://")) {
   process.exit(1);
 }
 
+// TELEGRAM_API_URL: address of a relay when the server cannot reach Telegram directly;
+// the same variable is read by the storefront (src/lib/shop.server.ts).
+const api = (process.env.TELEGRAM_API_URL || "https://api.telegram.org").replace(/\/+$/, "");
+
 async function call(method, params) {
-  const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+  const response = await fetch(`${api}/bot${token}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(params),
   });
   return response.json();
+}
+
+try {
+  await call("getMe", {});
+} catch {
+  console.error(`Нет связи с ${api}. Если сервер не достаёт до Telegram, укажите TELEGRAM_API_URL в настройках.`);
+  process.exit(1);
 }
 
 // The same derivation as webhookSecret() in src/lib/telegram-auth.ts.

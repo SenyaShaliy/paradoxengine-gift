@@ -83,6 +83,24 @@ describe("owner's shop storage", () => {
     expect(after.data["gifts"][0].opened).toBe(true);
   });
 
+  it("stores prices only for the admin key and adds them to the earlier ones", async () => {
+    const prices = (body: unknown, key = KEY) =>
+      fetch(`http://127.0.0.1:${PORT}/api/admin/prices`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }).then((response) => response.status);
+    const stored = () => fetch(`http://127.0.0.1:${PORT}/api/prices`).then((response) => response.json());
+
+    expect(await prices({ cup: 300 }, "wrong-key")).toBe(401);
+    expect(await prices({ cup: 0 })).toBe(400);
+    expect(await prices({ cup: 12.5 })).toBe(400);
+    expect(await stored()).toEqual({});
+    expect(await prices({ cup: 300, chip: 50 })).toBe(200);
+    expect(await prices({ chip: 75 })).toBe(200);
+    expect(await stored()).toEqual({ cup: 300, chip: 75 });
+  });
+
   it("tells the bot which user a known username belongs to", async () => {
     await call("GET", "state?user=555&username=Friend_Two");
     const created = await call("POST", "orders", {

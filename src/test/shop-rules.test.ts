@@ -6,7 +6,10 @@ import {
   claimError,
   giftForViewer,
   giftTokenFromStartParam,
+  parseStarsPrice,
+  parseStarsPrices,
   pricedUsername,
+  withStarsPrice,
   reservedSold,
   validateHandle,
   normalizeHandle,
@@ -187,5 +190,27 @@ describe("paid gifts", () => {
     expect(giftTokenFromStartParam(`gift_${stored.token}`)).toBe(stored.token);
     expect(giftTokenFromStartParam("promo_2026")).toBeNull();
     expect(giftTokenFromStartParam(undefined)).toBeNull();
+  });
+});
+
+describe("prices the owner sets in Stars", () => {
+  it("accepts only a whole number of Stars from 1 to 100 000", () => {
+    expect(parseStarsPrice("250")).toBe(250);
+    expect(parseStarsPrice(" 1 500 ")).toBe(1500);
+    expect(parseStarsPrice("100000")).toBe(100000);
+    for (const bad of ["", "0", "-5", "12.5", "100001", "abc", "1e3"]) expect(parseStarsPrice(bad)).toBeNull();
+  });
+
+  it("keeps only well-formed prices from the server", () => {
+    expect(parseStarsPrices({ cup: 300, free: 0, half: 1.5, text: "9", "bad id": 5 })).toEqual({ cup: 300 });
+    expect(parseStarsPrices([1, 2])).toEqual({});
+    expect(parseStarsPrices(null)).toEqual({});
+  });
+
+  it("replaces the Stars price of a priced item and leaves the others alone", () => {
+    const cup: PricedItem = { id: "cup", edition: 1, priceStars: 2500, priceTon: 8 };
+    expect(withStarsPrice(cup, { cup: 300 })).toEqual({ ...cup, priceStars: 300 });
+    expect(withStarsPrice(cup, { chip: 300 })).toBe(cup);
+    expect(withStarsPrice({ ...cup, id: "constructor" }, {}).priceStars).toBe(2500);
   });
 });

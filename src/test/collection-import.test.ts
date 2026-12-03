@@ -104,6 +104,13 @@ describe("Collections stored on the owner's server", () => {
     expect(parseRemoteCollections([remote, unsafe, "junk"])).toEqual([remote]);
     expect(parseRemoteCollections({ not: "a list" })).toEqual([]);
   });
+  it("charges the owner's price for an item that has one", () => {
+    const first = remote.items[0]!;
+    const catalog = buildCatalog([remote], { [first.id]: 420, "pack-seka": 30 });
+    expect(catalog.items.find((i) => i.id === first.id)?.priceStars).toBe(420);
+    expect(catalog.items.find((i) => i.id === "pack-seka")?.priceStars).toBe(30);
+    expect(buildCatalog([remote]).items.find((i) => i.id === "pack-pigeon")?.priceStars).toBe(75);
+  });
   it("shows an added collection before NFT usernames, priced by rarity", () => {
     const catalog = buildCatalog([remote]);
     const ids = catalog.collections.map((c) => c.id);

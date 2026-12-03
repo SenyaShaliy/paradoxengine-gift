@@ -14,6 +14,10 @@ const DATA_FILE = resolve(process.env.DATA_FILE ?? "./data/collections.json");
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN ?? "*";
 // Orders, paid gifts and chosen names; lives next to the catalog file.
 const SHOP_FILE = resolve(process.env.SHOP_FILE ?? `${dirname(DATA_FILE)}/shop.json`);
+// Prices in Stars set in the app's form, by item id; they replace the app's built-in prices.
+const PRICES_FILE = resolve(process.env.PRICES_FILE ?? `${dirname(DATA_FILE)}/prices.json`);
+const MAX_PRICES = 5000;
+const MAX_PRICE = 100_000;
 const MAX_BODY = 2 * 1024 * 1024;
 const MAX_COLLECTIONS = 100;
 
@@ -46,6 +50,27 @@ function updateCollections(change) {
   });
   queue = run.catch(() => {});
   return run;
+}
+
+async function readPrices() {
+  try {
+    const parsed = JSON.parse(await readFile(PRICES_FILE, "utf8"));
+    return typeof parsed === "object" && parsed !== null && !Array.isArray(parsed) ? parsed : {};
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+// Keeps only whole prices of 1…MAX_PRICE for well-formed item ids; null when anything is malformed.
+function cleanPrices(body) {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) return null;
+  const entries = Object.entries(body);
+  if (entries.length < 1 || entries.length > MAX_PRICES) return null;
+  const ok = entries.every(
+    ([id, price]) => /^[A-Za-z0-9_-]{1,120}$/.test(id) && Number.isInteger(price) && price >= 1 && price <= MAX_PRICE,
+  );
+  return ok ? entries : null;
 }
 
 async function readShop() {
@@ -300,6 +325,38 @@ const server = createServer(async (request, response) => {
         if (error instanceof SyntaxError) return send(response, 400, { error: "invalid json" });
         throw error;
       }
+    }
+
+    if (request.method === "GET" && pathname === "/api/prices") return send(response, 200, await readPrices());
+
+    if (request.method === "PUT" && pathname === "/api/admin/prices") {
+      const ip = request.socket.remoteAddress ?? "";
+      if (blocked(ip)) return send(response, 429, { error: "too many attempts" });
+      if (!isAdmin(request)) {
+        noteFailure(ip);
+        return send(response, 401, { error: "unauthorized" });
+      }
+      let changes = null;
+      try {
+        changes = cleanPrices(JSON.parse(await readBody(request)));
+      } catch {
+        changes = null;
+      }
+      if (!changes) return send(response, 400, { error: "invalid prices" });
+      let full = false;
+      const run = queue.then(async () => {
+        // The given prices are added to the stored ones; the rest stay as they are.
+        const next = Object.assign(Object.create(null), await readPrices());
+        for (const [id, price] of changes) next[id] = price;
+        full = Object.keys(next).length > MAX_PRICES;
+        if (full) return;
+        await mkdir(dirname(PRICES_FILE), { recursive: true });
+        await writeFile(`${PRICES_FILE}.tmp`, JSON.stringify(next));
+        await rename(`${PRICES_FILE}.tmp`, PRICES_FILE);
+      });
+      queue = run.catch(() => {});
+      await run;
+      return full ? send(response, 400, { error: "too many prices" }) : send(response, 200, { ok: true });
     }
 
     const admin = pathname.match(/^\/api\/admin\/collections\/(c-[A-Za-z0-9_-]{48})$/);

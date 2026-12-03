@@ -4,7 +4,7 @@
 import { z } from "zod";
 
 import { buildCatalog, findItem, type Catalog } from "./catalog";
-import { parseRemoteCollections } from "./collection-import";
+import { fetchRemoteCatalog } from "./collection-import";
 import { publicOrigin } from "./public-origin";
 import {
   activateUsername,
@@ -62,8 +62,9 @@ interface TelegramReply {
 }
 
 async function telegram(config: BotConfig, method: string, params: unknown): Promise<TelegramReply> {
-  // TELEGRAM_API_URL exists for checks against a stand-in; leave it unset in real use.
-  const api = process.env["TELEGRAM_API_URL"] ?? "https://api.telegram.org";
+  // TELEGRAM_API_URL: a relay to Telegram for servers that cannot reach it directly
+  // (also used for checks against a stand-in); unset or empty = Telegram itself.
+  const api = (process.env["TELEGRAM_API_URL"] || "https://api.telegram.org").replace(/\/+$/, "");
   const response = await fetch(`${api}/bot${config.token}/${method}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -82,12 +83,9 @@ async function viewer(request: Request, config: BotConfig): Promise<TelegramUser
 }
 
 async function serverCatalog(config: BotConfig): Promise<Catalog> {
-  try {
-    const response = await fetch(`${config.storageUrl}/api/collections`, { signal: AbortSignal.timeout(4000) });
-    return buildCatalog(response.ok ? parseRemoteCollections(await response.json()) : []);
-  } catch {
-    return buildCatalog([]);
-  }
+  // The invoice amount is taken from here, never from the client.
+  const remote = await fetchRemoteCatalog(config.storageUrl);
+  return buildCatalog(remote.collections, remote.prices);
 }
 
 interface StoredState {

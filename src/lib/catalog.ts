@@ -7,7 +7,9 @@ import {
   handleRarity,
   PRICE_BY_RARITY,
   pricedUsername,
+  withStarsPrice,
   type PricedItem,
+  type StarsPrices,
   type Rarity,
 } from "./shop-rules";
 
@@ -261,7 +263,7 @@ export interface Catalog {
   items: Item[];
 }
 
-export function buildCatalog(remote: RemoteCollection[]): Catalog {
+export function buildCatalog(remote: RemoteCollection[], prices: StarsPrices = {}): Catalog {
   const builtIn = new Set(COLLECTIONS.map((c) => c.id));
   const added = remote.filter((c) => !builtIn.has(c.id));
   return {
@@ -286,7 +288,7 @@ export function buildCatalog(remote: RemoteCollection[]): Catalog {
           };
         }),
       ),
-    ],
+    ].map((item) => withStarsPrice(item, prices)),
   };
 }
 

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useShop } from "@/hooks/use-shop";
 import { useCatalog } from "@/hooks/use-catalog";
 import { buildCatalog, collectionSummary, SEKA_SERIES, type Item } from "@/lib/catalog";
-import { parseRemoteCollections } from "@/lib/collection-import";
+import { parseRemoteCatalog } from "@/lib/collection-import";
 import { remainingOf } from "@/lib/shop-rules";
 
 // Hand-written instead of the zod adapter: its types do not infer with zod 4.
@@ -23,7 +23,8 @@ export const Route = createFileRoute("/collection/$collectionId")({
   validateSearch,
   head: ({ params, matches }) => {
     // The root route loads the collections added on the owner's server.
-    const catalog = buildCatalog(parseRemoteCollections(matches[0]?.loaderData));
+    const remote = parseRemoteCatalog(matches[0]?.loaderData);
+    const catalog = buildCatalog(remote.collections, remote.prices);
     const collection = catalog.collections.find((c) => c.id === params.collectionId);
     if (!collection) return { meta: [{ title: "ParadoxEngine Gift" }, { name: "robots", content: "noindex" }] };
     const title = `${collection.title} — ParadoxEngine Gift`;

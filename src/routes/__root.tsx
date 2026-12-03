@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { ShopProvider } from "@/hooks/use-shop";
-import { loadRemoteCollections } from "@/lib/collection-import";
+import { loadRemoteCatalog } from "@/lib/collection-import";
 
 function NotFoundComponent() {
   return (
@@ -77,8 +77,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // Collections the owner added on their own server; every page reads them through useCatalog().
-  loader: () => loadRemoteCollections(),
+  // Collections and prices the owner keeps on their own server; every page reads them through useCatalog().
+  loader: () => loadRemoteCatalog(),
   staleTime: 60_000,
   head: () => ({
     // Each content route, / included, must still set its own head(). Never add og:image or

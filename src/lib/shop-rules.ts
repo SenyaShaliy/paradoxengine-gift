@@ -77,6 +77,41 @@ export function validateGift(details: Pick<GiftDetails, "recipient" | "note">): 
   return null;
 }
 
+/** Prices in Stars the owner set at /admin, by item id; they replace the rarity table. */
+export type StarsPrices = Record<string, number>;
+export const STARS_PRICE_MAX = 100_000;
+/** Stored on the owner's server; the cap keeps the file small. */
+export const STARS_PRICES_LIMIT = 5000;
+const PRICE_ID = /^[A-Za-z0-9_-]{1,120}$/;
+
+function validStarsPrice(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= STARS_PRICE_MAX;
+}
+
+/** What the owner typed in a price field: a whole number of Stars, or null when it is not one. */
+export function parseStarsPrice(raw: string): number | null {
+  const text = raw.replace(/\s/g, "");
+  if (!/^\d{1,7}$/.test(text)) return null;
+  const value = Number(text);
+  return validStarsPrice(value) ? value : null;
+}
+
+/** Whatever the server sent, keep only well-formed prices. */
+export function parseStarsPrices(value: unknown): StarsPrices {
+  const prices: StarsPrices = {};
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return prices;
+  for (const [id, price] of Object.entries(value)) {
+    if (PRICE_ID.test(id) && validStarsPrice(price)) prices[id] = price;
+  }
+  return prices;
+}
+
+/** The owner's price for this item when there is one; the TON price is left as it was. */
+export function withStarsPrice<T extends PricedItem>(item: T, prices: StarsPrices): T {
+  const price = Object.hasOwn(prices, item.id) ? prices[item.id] : undefined;
+  return price === undefined ? item : { ...item, priceStars: price };
+}
+
 export function priceFor(item: PricedItem, currency: Currency): number | null {
   return currency === "stars" ? item.priceStars : item.priceTon;
 }

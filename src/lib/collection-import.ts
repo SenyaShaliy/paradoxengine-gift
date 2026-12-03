@@ -3,7 +3,7 @@
 import { z } from "zod";
 
 import { OWNER_API_URL } from "./owner-server";
-import type { Rarity } from "./shop-rules";
+import { parseStarsPrices, type Rarity, type StarsPrices } from "./shop-rules";
 
 export const TITLE_MIN = 2;
 export const TITLE_MAX = 40;
@@ -265,24 +265,44 @@ export function toRemoteCollection(
   };
 }
 
-/** Collections the owner added on their server; empty when it is not connected or does not answer. */
-export async function loadRemoteCollections(): Promise<RemoteCollection[]> {
-  if (!OWNER_API_URL) return [];
-  try {
-    const response = await fetch(`${OWNER_API_URL}/api/collections`, {
-      signal: AbortSignal.timeout(4000),
-    });
-    return response.ok ? parseRemoteCollections(await response.json()) : [];
-  } catch {
-    return [];
-  }
+/** What the owner keeps on their server: added collections and the prices they set. */
+export interface RemoteCatalog {
+  collections: RemoteCollection[];
+  prices: StarsPrices;
 }
 
-async function adminRequest(method: "PUT" | "DELETE", id: string, key: string, body?: unknown) {
+export function parseRemoteCatalog(value: unknown): RemoteCatalog {
+  const data = typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+  return {
+    collections: parseRemoteCollections(data["collections"]),
+    prices: parseStarsPrices(data["prices"]),
+  };
+}
+
+/** Reads both lists from the owner's server at `base`; a part that does not answer stays empty. */
+export async function fetchRemoteCatalog(base: string): Promise<RemoteCatalog> {
+  const read = async (path: string): Promise<unknown> => {
+    try {
+      const response = await fetch(`${base}/api/${path}`, { signal: AbortSignal.timeout(4000) });
+      return response.ok ? await response.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const [collections, prices] = await Promise.all([read("collections"), read("prices")]);
+  return parseRemoteCatalog({ collections, prices });
+}
+
+/** Empty when the owner's server is not connected. */
+export async function loadRemoteCatalog(): Promise<RemoteCatalog> {
+  return OWNER_API_URL ? fetchRemoteCatalog(OWNER_API_URL) : { collections: [], prices: {} };
+}
+
+async function adminRequest(method: "PUT" | "DELETE", path: string, key: string, body?: unknown) {
   if (!OWNER_API_URL) throw new Error("Сервер ещё не подключён");
   let response: Response;
   try {
-    response = await fetch(`${OWNER_API_URL}/api/admin/collections/${encodeURIComponent(id)}`, {
+    response = await fetch(`${OWNER_API_URL}/api/admin/${path}`, {
       method,
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -296,9 +316,14 @@ async function adminRequest(method: "PUT" | "DELETE", id: string, key: string, b
 }
 
 export function saveRemoteCollection(collection: RemoteCollection, key: string) {
-  return adminRequest("PUT", collection.id, key, collection);
+  return adminRequest("PUT", `collections/${encodeURIComponent(collection.id)}`, key, collection);
 }
 
 export function deleteRemoteCollection(id: string, key: string) {
-  return adminRequest("DELETE", id, key);
+  return adminRequest("DELETE", `collections/${encodeURIComponent(id)}`, key);
+}
+
+/** Sets the Stars price of the given items; the other prices stay as they are. */
+export function saveStarsPrices(prices: StarsPrices, key: string) {
+  return adminRequest("PUT", "prices", key, prices);
 }
