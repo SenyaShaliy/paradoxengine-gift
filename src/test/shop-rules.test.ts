@@ -14,7 +14,9 @@ import {
   validateHandle,
   normalizeHandle,
   editionLabel,
+  giftCardText,
   giftMessageText,
+  purchaseCardText,
   validateGift,
   type PricedItem,
   type ShopState,
@@ -212,5 +214,27 @@ describe("prices the owner sets in Stars", () => {
     expect(withStarsPrice(cup, { cup: 300 })).toEqual({ ...cup, priceStars: 300 });
     expect(withStarsPrice(cup, { chip: 300 })).toBe(cup);
     expect(withStarsPrice({ ...cup, id: "constructor" }, {}).priceStars).toBe(2500);
+  });
+});
+
+describe("bot cards", () => {
+  const item = { name: "Hyper-Crystal", rarity: "Epic" as const, edition: 100 };
+
+  it("shows the sender, the note, the item and its number to the recipient", () => {
+    expect(giftCardText({ senderName: "Анна", anonymous: false, note: "С открытием!", serial: 7 }, item)).toBe(
+      "🎁 Вам прислали подарок от Анна!\n«С открытием!»\n\nHyper-Crystal\nEpic · № 7 из 100",
+    );
+  });
+
+  it("never names an anonymous sender", () => {
+    const text = giftCardText({ senderName: "Анна", anonymous: true, note: "", serial: null }, item);
+    expect(text).not.toContain("Анна");
+    expect(text).toContain("анонимный");
+  });
+
+  it("leaves the number out for an item without an edition limit", () => {
+    expect(purchaseCardText({ ...item, edition: null }, null)).toBe(
+      "✅ Покупка оплачена\n\nHyper-Crystal\nEpic\n\nПредмет уже на вашей полке.",
+    );
   });
 });

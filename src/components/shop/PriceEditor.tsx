@@ -19,7 +19,7 @@ import {
   type StarsPrices,
 } from "@/lib/shop-rules";
 
-const RARITY_ORDER: Rarity[] = ["Mythic", "Legendary", "Epic", "Rare", "Uncommon"];
+const RARITY_ORDER: Rarity[] = ["Mythic", "Legendary", "Epic", "Rare", "Uncommon", "Common"];
 const priceField = "h-9 w-24 shrink-0 text-right tabular-nums";
 
 /** The owner types a price in Stars for each card; saved prices replace the built-in ones. */

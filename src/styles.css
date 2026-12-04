@@ -110,6 +110,7 @@
   --rarity-epic: oklch(0.7 0.22 310);
   --rarity-rare: oklch(0.72 0.16 235);
   --rarity-uncommon: oklch(0.78 0.17 155);
+  --rarity-common: oklch(0.82 0.13 195);
   --rarity: var(--rarity-rare);
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --shadow-neon: 0 0 24px -6px color-mix(in oklab, var(--primary) 70%, transparent);
@@ -149,6 +150,7 @@
   [data-rarity="Epic"] { --rarity: var(--rarity-epic); }
   [data-rarity="Rare"] { --rarity: var(--rarity-rare); }
   [data-rarity="Uncommon"] { --rarity: var(--rarity-uncommon); }
+  [data-rarity="Common"] { --rarity: var(--rarity-common); }
 }
 
 @utility bg-gradient-primary {
@@ -198,6 +200,82 @@
   animation: rays 14s linear infinite;
 }
 
+/* Living effects drawn over an item's artwork (ItemArt); colour follows the rarity. */
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.fx::before,
+.fx::after {
+  content: "";
+  position: absolute;
+}
+
+.fx-orbit::before,
+.fx-orbit::after {
+  inset: 7%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--rarity) 86%, oklch(1 0 0) 94%, transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), oklch(0 0 0) calc(100% - 2px));
+  animation: rays 5s linear infinite;
+}
+.fx-orbit::after {
+  inset: 16%;
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+
+.fx-sparks::before,
+.fx-sparks::after {
+  inset: 0;
+  background-image:
+    radial-gradient(circle, oklch(1 0 0) 0 1px, transparent 2px),
+    radial-gradient(circle, var(--rarity) 0 1.5px, transparent 3px);
+  background-size: 37px 61px, 53px 89px;
+  background-position: 6px 0, 21px 30px;
+  mask: radial-gradient(circle, oklch(0 0 0) 30%, transparent 72%);
+  animation: sparks 4s linear infinite, twinkle 2.3s ease-in-out infinite;
+}
+.fx-sparks::after {
+  background-size: 71px 97px, 43px 67px;
+  background-position: 33px 12px, 9px 50px;
+  animation-duration: 7s, 3.1s;
+}
+
+.fx-pulse::before {
+  inset: 0;
+  background: radial-gradient(circle, color-mix(in oklab, var(--rarity) 60%, transparent), transparent 62%);
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
+
+.fx-holo::before {
+  inset: 0;
+  background: linear-gradient(115deg, transparent 42%, color-mix(in oklab, var(--rarity) 35%, oklch(1 0 0 / 0.55)) 50%, transparent 58%);
+  background-size: 300% 100%;
+  animation: holo 3.6s ease-in-out infinite;
+}
+
+@keyframes sparks {
+  to { background-position: 6px -610px, 21px -860px; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; transform: scale(0.85); }
+  50% { opacity: 0.75; transform: scale(1.1); }
+}
+
+@keyframes holo {
+  0% { background-position: 120% 0; }
+  60%, 100% { background-position: -60% 0; }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) translateZ(30px); }
   50% { transform: translateY(-6px) translateZ(30px); }
@@ -225,6 +303,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fx::before,
+  .fx::after,
   .animate-float,
   .animate-shake,
   .animate-rays,

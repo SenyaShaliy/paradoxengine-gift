@@ -17,7 +17,7 @@ const remoteItemSchema = z.object({
   description: z.string().max(2000),
   image: z.string().startsWith("https://").max(600),
   imageFull: z.string().max(600),
-  rarity: z.enum(["Mythic", "Legendary", "Epic", "Rare", "Uncommon"]),
+  rarity: z.enum(["Mythic", "Legendary", "Epic", "Rare", "Uncommon", "Common"]),
   edition: z.number().int().min(1),
   attributes: z.array(z.object({ label: z.string().max(100), value: z.string().max(300) })).max(40),
   getgemsUrl: z.string().startsWith("https://getgems.io/").max(300),

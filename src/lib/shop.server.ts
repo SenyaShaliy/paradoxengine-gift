@@ -3,16 +3,17 @@
 // Data is kept by the owner's storage program (server/server.mjs); the rules come from shop-rules.ts.
 import { z } from "zod";
 
-import { buildCatalog, findItem, type Catalog } from "./catalog";
+import { buildCatalog, findItem, type Catalog, type Item } from "./catalog";
 import { fetchRemoteCatalog } from "./collection-import";
 import { publicOrigin } from "./public-origin";
 import {
   activateUsername,
   applyPurchase,
   claimError,
+  giftCardText,
   giftForViewer,
   giftLink,
-  giftMessageText,
+  purchaseCardText,
   reservedSold,
   type ShopSnapshot,
   type StoredGift,
@@ -61,19 +62,60 @@ interface TelegramReply {
   description?: string;
 }
 
-async function telegram(config: BotConfig, method: string, params: unknown): Promise<TelegramReply> {
+async function telegram(config: BotConfig, method: string, params: object | FormData): Promise<TelegramReply> {
   // TELEGRAM_API_URL: a relay to Telegram for servers that cannot reach it directly
   // (also used for checks against a stand-in); unset or empty = Telegram itself.
   const api = (process.env["TELEGRAM_API_URL"] || "https://api.telegram.org").replace(/\/+$/, "");
   const response = await fetch(`${api}/bot${config.token}/${method}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params),
-    signal: AbortSignal.timeout(8000),
+    // A form carries a picture; fetch sets its own multipart header for it.
+    ...(params instanceof FormData
+      ? { body: params }
+      : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(params) }),
+    signal: AbortSignal.timeout(params instanceof FormData ? 15000 : 8000),
   });
   const reply = (await response.json()) as TelegramReply;
   if (!reply.ok) console.error(`Telegram ${method} failed: ${reply.description ?? response.status}`);
   return reply;
+}
+
+const PHOTO_MAX_BYTES = 5_000_000;
+
+/** The item's picture, read by this server itself: Telegram cannot always reach the shop to fetch it. */
+async function itemPhoto(item: Item | null, request: Request): Promise<Blob | null> {
+  if (!item?.image) return null;
+  try {
+    const response = await fetch(new URL(item.image, request.url), { signal: AbortSignal.timeout(6000) });
+    if (!response.ok || !(response.headers.get("content-type") ?? "").startsWith("image/")) return null;
+    const photo = await response.blob();
+    return photo.size > 0 && photo.size <= PHOTO_MAX_BYTES ? photo : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A bot message with the item's picture; plain text when the picture cannot be sent. */
+async function sendCard(
+  config: BotConfig,
+  request: Request,
+  card: { chatId: number; item: Item | null; text: string; button: Record<string, unknown> },
+): Promise<boolean> {
+  const markup = { inline_keyboard: [[card.button]] };
+  const photo = await itemPhoto(card.item, request);
+  if (photo) {
+    try {
+      const form = new FormData();
+      form.set("chat_id", String(card.chatId));
+      form.set("caption", card.text.slice(0, 1024));
+      form.set("reply_markup", JSON.stringify(markup));
+      form.set("photo", photo, "gift.webp");
+      if ((await telegram(config, "sendPhoto", form)).ok) return true;
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  const sent = await telegram(config, "sendMessage", { chat_id: card.chatId, text: card.text, reply_markup: markup });
+  return sent.ok;
 }
 
 async function viewer(request: Request, config: BotConfig): Promise<TelegramUser | null> {
@@ -298,17 +340,20 @@ export async function telegramWebhook(request: Request): Promise<Response> {
       return json({ ok: true });
     }
     const { gift } = done;
-    if (done.fresh && gift.token !== null && gift.recipient !== null) {
+    if (!done.fresh) return json({ ok: true });
+    const item = await serverCatalog(config)
+      .then((catalog) => findItem(catalog, gift.itemId) ?? null)
+      .catch(() => null);
+    if (gift.token !== null && gift.recipient !== null) {
       const link = giftLink(config.appLink, gift.token);
       let byBot = false;
       if (done.recipientId !== null) {
-        const note = gift.note ? `\n«${gift.note}»` : "";
-        const delivered = await telegram(config, "sendMessage", {
-          chat_id: done.recipientId,
-          text: `${giftMessageText(gift.senderName, gift.anonymous)}${note}`,
-          reply_markup: { inline_keyboard: [[{ text: "Открыть 🎁", url: link }]] },
+        byBot = await sendCard(config, request, {
+          chatId: done.recipientId,
+          item,
+          text: giftCardText(gift, item),
+          button: { text: "Открыть 🎁", url: link },
         });
-        byBot = delivered.ok;
         if (byBot) await storage(config, "POST", `gifts/${gift.id}`, { delivered: true });
       }
       await telegram(config, "sendMessage", {
@@ -316,6 +361,13 @@ export async function telegramWebhook(request: Request): Promise<Response> {
         text: byBot
           ? `Подарок оплачен и отправлен @${gift.recipient}.`
           : `Подарок оплачен. Перешлите эту ссылку @${gift.recipient}:\n${link}`,
+      });
+    } else {
+      await sendCard(config, request, {
+        chatId: buyerId,
+        item,
+        text: purchaseCardText(item, gift.serial),
+        button: { text: "Открыть полку", web_app: { url: `${publicOrigin(request)}/profile` } },
       });
     }
     return json({ ok: true });

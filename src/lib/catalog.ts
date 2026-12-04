@@ -16,9 +16,18 @@ import {
 import courierExpress from "@/assets/items/courier-express.webp";
 import courierNight from "@/assets/items/courier-night.webp";
 import courierPost from "@/assets/items/courier-post.webp";
-import stickerSeka from "@/assets/items/sticker-seka.webp";
-import stickerPigeon from "@/assets/items/sticker-pigeon.webp";
-import stickerHolo from "@/assets/items/sticker-holo.webp";
+import genesisCore from "@/assets/items/genesis-core.webp";
+import genesisHourglass from "@/assets/items/genesis-hourglass.webp";
+import genesisCrystal from "@/assets/items/genesis-crystal.webp";
+import genesisCache from "@/assets/items/genesis-cache.webp";
+import giftMobius from "@/assets/items/gift-mobius.webp";
+import giftCat from "@/assets/items/gift-cat.webp";
+import giftKlein from "@/assets/items/gift-klein.webp";
+import giftPenrose from "@/assets/items/gift-penrose.webp";
+import giftKey from "@/assets/items/gift-key.webp";
+import giftSingularity from "@/assets/items/gift-singularity.webp";
+import stickerParky from "@/assets/items/sticker-parky.webp";
+import emojiGlyphs from "@/assets/items/emoji-glyphs.webp";
 
 /** Built-in ids ("seka", "defenders", …) or "c-<contract>" for collections added on the owner's server. */
 export type CollectionId = string;
@@ -44,7 +53,11 @@ export interface Item extends PricedItem {
    */
   kind: "nft" | "pack" | "username";
   getgemsUrl: string | null;
+  /** Living effects ItemArt draws over the picture (`.fx-*` in styles.css). */
+  effects?: ItemEffect[];
 }
+
+export type ItemEffect = "orbit" | "sparks" | "pulse" | "holo";
 
 export interface CollectionDef {
   id: CollectionId;
@@ -55,6 +68,16 @@ export interface CollectionDef {
 
 /** Built-in collections; the full list a visitor sees is `buildCatalog(...)`. */
 export const COLLECTIONS: CollectionDef[] = [
+  {
+    id: "genesis",
+    title: "Genesis Core",
+    blurb: "Лимитированные артефакты в честь открытия ParadoxEngine Gift — больше не повторятся",
+  },
+  {
+    id: "warehouse",
+    title: "Склад подарков",
+    blurb: "Невозможные предметы на каждый день: от ленты Мёбиуса до карманной сингулярности",
+  },
   { id: "seka", title: "Seka-Room", blurb: "Фишки, комбинации карт и кубки чемпионов" },
   {
     id: "defenders",
@@ -63,7 +86,7 @@ export const COLLECTIONS: CollectionDef[] = [
     getgemsUrl: "https://getgems.io/collection/EQDkOBHZfCRveplFeRXwY9-4Eamze4lDfBSELLz9I9gphxlO",
   },
   { id: "couriers", title: "TON Couriers", blurb: "Почтовые кибер-голуби" },
-  { id: "stickers", title: "Стикеры", blurb: "Стикерпаки за звёзды и коллекционные NFT-стикеры" },
+  { id: "stickers", title: "Стикеры", blurb: "Стикеры с дроном Парки и светящиеся эмодзи Engine Glyphs" },
   {
     id: "usernames",
     title: "NFT-имена",
@@ -90,7 +113,7 @@ export const SEKA_SERIES: { id: string; title: string; getgemsUrl: string }[] = 
   },
 ];
 
-const RARITIES: Rarity[] = ["Mythic", "Legendary", "Epic", "Rare", "Uncommon"];
+const RARITIES: Rarity[] = ["Mythic", "Legendary", "Epic", "Rare", "Uncommon", "Common"];
 
 function toRarity(value: string): Rarity {
   return RARITIES.find((r) => r === value) ?? "Rare";
@@ -211,51 +234,205 @@ const samples: Item[] = [
       { label: "Груз", value: "Конверт" },
     ],
   ),
-  sample(
-    "sticker-holo",
-    "stickers",
-    "Голографический туз",
-    "Коллекционный NFT-стикер с радужной фольгой.",
-    stickerHolo,
-    "Epic",
-    10,
-    [{ label: "Тип", value: "NFT-стикер" }],
-  ),
+];
+
+interface OpeningSpec {
+  id: string;
+  collection: CollectionId;
+  name: string;
+  description: string;
+  image: string;
+  rarity: Rarity;
+  /** null = not numbered: sold without an edition limit. */
+  edition: number | null;
+  priceStars: number;
+  priceTon: number | null;
+  kind: "nft" | "pack";
+  type: string;
+  effects: ItemEffect[];
+}
+
+/** ParadoxEngine Gift's own launch line-up; prices and editions are the owner's. */
+const OPENING: OpeningSpec[] = [
   {
-    id: "pack-seka",
-    collection: "stickers",
-    series: null,
-    name: "Стикерпак «Seka-эмоции»",
-    description: "Доступ к стикерпаку. После оплаты бот пришлёт ссылку на пак.",
-    image: stickerSeka,
-    imageFull: stickerSeka,
-    rarity: "Uncommon",
-    edition: null,
-    attributes: [{ label: "Тип", value: "Стикерпак" }],
-    kind: "pack",
-    getgemsUrl: null,
-    priceStars: 75,
-    priceTon: null,
+    id: "genesis-core",
+    collection: "genesis",
+    name: "Paradox Genesis — Сердце Двигателя",
+    description: "Парящее ядро Двигателя Парадоксов: кольца вращаются, энергия не иссякает.",
+    image: genesisCore,
+    rarity: "Mythic",
+    edition: 25,
+    priceStars: 500,
+    priceTon: 5,
+    kind: "nft",
+    type: "Артефакт открытия",
+    effects: ["pulse", "orbit"],
   },
   {
-    id: "pack-pigeon",
-    collection: "stickers",
-    series: null,
-    name: "Стикерпак «Кибер-голуби»",
-    description: "Доступ к стикерпаку. После оплаты бот пришлёт ссылку на пак.",
-    image: stickerPigeon,
-    imageFull: stickerPigeon,
-    rarity: "Uncommon",
+    id: "genesis-hourglass",
+    collection: "genesis",
+    name: "Quantum Hourglass — Квантовые часы",
+    description: "Песочные часы, в которых частицы света текут снизу вверх — вопреки гравитации.",
+    image: genesisHourglass,
+    rarity: "Legendary",
+    edition: 50,
+    priceStars: 250,
+    priceTon: 2.5,
+    kind: "nft",
+    type: "Артефакт открытия",
+    effects: ["sparks"],
+  },
+  {
+    id: "genesis-crystal",
+    collection: "genesis",
+    name: "Hyper-Crystal — Осколок Сингулярности",
+    description: "Тёмный кристалл, в сердце которого горит точка сингулярности.",
+    image: genesisCrystal,
+    rarity: "Epic",
+    edition: 100,
+    priceStars: 100,
+    priceTon: 1,
+    kind: "nft",
+    type: "Артефакт открытия",
+    effects: ["pulse", "holo"],
+  },
+  {
+    id: "genesis-cache",
+    collection: "genesis",
+    name: "Founder's Cache — Кейс Первопроходца",
+    description: "Герметичный титановый кейс с золотой голографической печатью запуска.",
+    image: genesisCache,
+    rarity: "Rare",
+    edition: 250,
+    priceStars: 50,
+    priceTon: 0.5,
+    kind: "nft",
+    type: "Артефакт открытия",
+    effects: ["holo"],
+  },
+  {
+    id: "gift-mobius",
+    collection: "warehouse",
+    name: "Лента Мёбиуса",
+    description: "Кольцо с одной стороной: свет бежит по нему бесконечно и всегда возвращается.",
+    image: giftMobius,
+    rarity: "Common",
     edition: null,
-    attributes: [{ label: "Тип", value: "Стикерпак" }],
-    kind: "pack",
-    getgemsUrl: null,
+    priceStars: 15,
+    priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["orbit"],
+  },
+  {
+    id: "gift-cat",
+    collection: "warehouse",
+    name: "Кот Шрёдингера",
+    description: "Голографический кот в коробке: он одновременно здесь и не здесь, пока не откроете.",
+    image: giftCat,
+    rarity: "Common",
+    edition: null,
+    priceStars: 25,
+    priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["sparks"],
+  },
+  {
+    id: "gift-klein",
+    collection: "warehouse",
+    name: "Бутылка Клейна",
+    description: "Сосуд без внутренней и внешней стороны — неоновая жидкость течёт сквозь саму себя.",
+    image: giftKlein,
+    rarity: "Common",
+    edition: null,
+    priceStars: 35,
+    priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["sparks"],
+  },
+  {
+    id: "gift-penrose",
+    collection: "warehouse",
+    name: "Треугольник Пенроуза",
+    description: "Невозможная фигура из титана и света — глаз верит, разум спорит.",
+    image: giftPenrose,
+    rarity: "Rare",
+    edition: null,
     priceStars: 75,
     priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["pulse"],
+  },
+  {
+    id: "gift-key",
+    collection: "warehouse",
+    name: "Cipher Key — Ключ шифра",
+    description: "Квантовый ключ из парящих голографических сегментов.",
+    image: giftKey,
+    rarity: "Epic",
+    edition: null,
+    priceStars: 120,
+    priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["holo"],
+  },
+  {
+    id: "gift-singularity",
+    collection: "warehouse",
+    name: "Pocket Singularity — Карманная сингулярность",
+    description: "Микро-чёрная дыра в магнитной ловушке. Держите подальше от носков.",
+    image: giftSingularity,
+    rarity: "Legendary",
+    edition: null,
+    priceStars: 300,
+    priceTon: null,
+    kind: "nft",
+    type: "Подарок",
+    effects: ["pulse", "orbit"],
+  },
+  {
+    id: "pack-parky",
+    collection: "stickers",
+    name: "Стикерпак «Дрон Парки: Quantum Pulse»",
+    description: "Эмоции дрона Парки для переписки. После оплаты бот пришлёт ссылку на пак.",
+    image: stickerParky,
+    rarity: "Uncommon",
+    edition: null,
+    priceStars: 75,
+    priceTon: null,
+    kind: "pack",
+    type: "Стикерпак",
+    effects: ["pulse"],
+  },
+  {
+    id: "pack-glyphs",
+    collection: "stickers",
+    name: "Эмодзи «Engine Glyphs»",
+    description: "Светящиеся значки для сообщений и статуса. После оплаты бот пришлёт ссылку на набор.",
+    image: emojiGlyphs,
+    rarity: "Uncommon",
+    edition: null,
+    priceStars: 75,
+    priceTon: null,
+    kind: "pack",
+    type: "Набор эмодзи",
+    effects: ["sparks"],
   },
 ];
 
-export const ITEMS: Item[] = [...seka, ...defenders, ...samples];
+const opening: Item[] = OPENING.map(({ type, ...spec }) => ({
+  ...spec,
+  series: null,
+  imageFull: spec.image,
+  attributes: [{ label: "Тип", value: type }],
+  getgemsUrl: null,
+}));
+
+export const ITEMS: Item[] = [...opening, ...seka, ...defenders, ...samples];
 
 /** Everything a visitor can browse: built-in collections plus the ones added on the owner's server. */
 export interface Catalog {
@@ -374,5 +551,5 @@ export function availabilityLabel(item: Item, remaining: number | null): string 
 export function ownershipLabel(item: Item, serial: number | null): string {
   if (item.kind === "username") return "NFT-имя · единственный экземпляр";
   if (serial !== null && item.edition !== null) return `№ ${serial} из ${item.edition}`;
-  return "Ссылку на стикерпак пришлёт бот";
+  return item.kind === "pack" ? "Ссылку на набор пришлёт бот" : "Без ограничения тиража";
 }

@@ -78,6 +78,23 @@ export function ItemArt({
       </div>
     );
   }
+  if (item.effects && item.effects.length > 0) {
+    return (
+      <div className={cn("relative isolate aspect-square overflow-hidden bg-muted", className)}>
+        <img
+          src={item.image}
+          alt={alt}
+          width={500}
+          height={500}
+          loading={eager ? "eager" : "lazy"}
+          className="size-full object-cover"
+        />
+        {item.effects.map((effect) => (
+          <span key={effect} aria-hidden className={`fx fx-${effect}`} />
+        ))}
+      </div>
+    );
+  }
   return (
     <img
       src={item.image}

@@ -1,7 +1,7 @@
 // Pure shop rules: prices, gift validation and the purchase state transition.
 // No React and no browser APIs here, so the rules stay unit-testable.
 
-export type Rarity = "Mythic" | "Legendary" | "Epic" | "Rare" | "Uncommon";
+export type Rarity = "Mythic" | "Legendary" | "Epic" | "Rare" | "Uncommon" | "Common";
 export type Currency = "stars" | "ton";
 
 export const NOTE_MAX = 140;
@@ -12,6 +12,7 @@ export const RARITY_LABEL: Record<Rarity, string> = {
   Epic: "Epic",
   Rare: "Rare",
   Uncommon: "Uncommon",
+  Common: "Common",
 };
 
 /** Placeholder prices per rarity until the owner supplies real ones. */
@@ -21,6 +22,7 @@ export const PRICE_BY_RARITY: Record<Rarity, { stars: number; ton: number }> = {
   Epic: { stars: 900, ton: 3 },
   Rare: { stars: 350, ton: 1.2 },
   Uncommon: { stars: 150, ton: 0.5 },
+  Common: { stars: 25, ton: 0.1 },
 };
 
 export interface PricedItem {
@@ -131,6 +133,35 @@ export function giftMessageText(senderName: string, anonymous: boolean): string 
   return anonymous
     ? "Вам прислали анонимный подарок!"
     : `Вам прислали подарок от ${senderName}!`;
+}
+
+/** What the bot's card says about the item itself: its name, rarity and number in the edition. */
+export function itemCardLines(
+  item: { name: string; rarity: Rarity; edition: number | null },
+  serial: number | null,
+): string {
+  const number = serial !== null && item.edition !== null ? ` · № ${serial} из ${item.edition}` : "";
+  return `${item.name}\n${RARITY_LABEL[item.rarity]}${number}`;
+}
+
+/** The card the bot sends to a gift's recipient; an anonymous sender is never named. */
+export function giftCardText(
+  gift: { senderName: string; anonymous: boolean; note: string; serial: number | null },
+  item: { name: string; rarity: Rarity; edition: number | null } | null,
+): string {
+  const parts = [`🎁 ${giftMessageText(gift.senderName, gift.anonymous)}`];
+  if (gift.note) parts.push(`«${gift.note}»`);
+  if (item) parts.push(`\n${itemCardLines(item, gift.serial)}`);
+  return parts.join("\n");
+}
+
+/** The card the bot sends to a buyer who bought the item for themselves. */
+export function purchaseCardText(
+  item: { name: string; rarity: Rarity; edition: number | null } | null,
+  serial: number | null,
+): string {
+  if (!item) return "✅ Покупка оплачена. Предмет уже на вашей полке.";
+  return `✅ Покупка оплачена\n\n${itemCardLines(item, serial)}\n\nПредмет уже на вашей полке.`;
 }
 
 export function formatTon(value: number): string {

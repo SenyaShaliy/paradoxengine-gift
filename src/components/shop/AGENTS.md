@@ -1,0 +1,1 @@
+- Render item artwork through `ItemArt` in `src/components/shop/bits.tsx`, never a bare `<img src={item.image}>`. Why: usernames have no image and are drawn as a name plate.

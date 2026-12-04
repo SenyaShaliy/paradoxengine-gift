@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildCatalog, catalogContracts, STATIC_CATALOG } from "@/lib/catalog";
+import { PRICE_BY_RARITY } from "@/lib/shop-rules";
 import {
   buildEditions,
   friendlyAddress,
@@ -106,10 +107,10 @@ describe("Collections stored on the owner's server", () => {
   });
   it("charges the owner's price for an item that has one", () => {
     const first = remote.items[0]!;
-    const catalog = buildCatalog([remote], { [first.id]: 420, "pack-seka": 30 });
+    const catalog = buildCatalog([remote], { [first.id]: 420, "pack-parky": 30 });
     expect(catalog.items.find((i) => i.id === first.id)?.priceStars).toBe(420);
-    expect(catalog.items.find((i) => i.id === "pack-seka")?.priceStars).toBe(30);
-    expect(buildCatalog([remote]).items.find((i) => i.id === "pack-pigeon")?.priceStars).toBe(75);
+    expect(catalog.items.find((i) => i.id === "pack-parky")?.priceStars).toBe(30);
+    expect(buildCatalog([remote]).items.find((i) => i.id === "pack-glyphs")?.priceStars).toBe(75);
   });
   it("shows an added collection before NFT usernames, priced by rarity", () => {
     const catalog = buildCatalog([remote]);
@@ -117,7 +118,7 @@ describe("Collections stored on the owner's server", () => {
     expect(ids.indexOf(remote.id)).toBe(ids.length - 2);
     expect(ids.at(-1)).toBe("usernames");
     const item = catalog.items.find((i) => i.collection === remote.id);
-    expect(item?.priceStars).toBe(STATIC_CATALOG.items.find((i) => i.rarity === "Epic")?.priceStars);
+    expect(item?.priceStars).toBe(PRICE_BY_RARITY.Epic.stars);
   });
   it("knows which contracts are already in the catalog", () => {
     expect(catalogContracts(STATIC_CATALOG)).toContain(CONTRACT);
