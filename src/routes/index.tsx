@@ -24,12 +24,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ParadoxEngine Gift: NFT, стикеры, подарки и NFT-имена. Покупайте за Telegram Stars или TON и дарите друзьям.",
+          "ParadoxEngine Gift: NFT, стикеры, подарки и NFT-имена. Покупайте за Telegram Stars, смотрите цены в GRAM и дарите друзьям.",
       },
       { property: "og:title", content: "ParadoxEngine Gift — NFT, стикеры, подарки и имена в Telegram" },
       {
         property: "og:description",
-        content: "NFT, стикеры, подарки и NFT-имена за Telegram Stars или TON: купить себе или подарить другу.",
+        content: "NFT, стикеры, подарки и NFT-имена: оплата Telegram Stars, цены также в GRAM. Купить себе или подарить другу.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

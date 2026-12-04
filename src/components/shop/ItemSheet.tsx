@@ -20,16 +20,14 @@ import { availabilityLabel, type Item } from "@/lib/catalog";
 import {
   giftMessageText,
   NOTE_MAX,
-  priceFor,
   remainingOf,
   validateGift,
-  type Currency,
   type Gift,
 } from "@/lib/shop-rules";
 import { cn } from "@/lib/utils";
 import { useGramRate } from "@/hooks/use-catalog";
 import { gramPrice } from "@/lib/shop-rules";
-import { GramAmount, ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
+import { GramAmount, ItemArt, RarityBadge, StarsAmount } from "./bits";
 
 type Step = "details" | "gift" | "sent";
 
@@ -38,7 +36,6 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
   const navigate = useNavigate();
 
   const [step, setStep] = useState<Step>("details");
-  const [currency, setCurrency] = useState<Currency>("stars");
   const [recipient, setRecipient] = useState("");
   const [note, setNote] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -50,7 +47,6 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
   const itemId = item?.id;
   useEffect(() => {
     setStep("details");
-    setCurrency("stars");
     setRecipient("");
     setNote("");
     setAnonymous(false);
@@ -69,24 +65,18 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
     mode === "trial"
       ? "Пробная покупка: оплата пока не подключена, деньги не списываются."
       : live
-        ? "Оплата звёздами Telegram. Оплата TON появится позже."
+        ? "Оплата звёздами Telegram."
         : mode === "loading"
           ? "Загружаем магазин…"
           : mode === "guest"
             ? "Чтобы купить, откройте магазин в Telegram."
             : "Магазин временно недоступен, попробуйте позже.";
-  const price = priceFor(item, currency) ?? item.priceStars;
-  const priceNode =
-    currency === "stars" ? (
-      <StarsAmount value={price} className="text-primary-foreground" />
-    ) : (
-      <TonAmount value={price} className="text-primary-foreground" />
-    );
+  const priceNode = <StarsAmount value={item.priceStars} className="text-primary-foreground" />;
 
   async function buyForMyself() {
     if (!item) return;
     setBusy(true);
-    const result = await purchase({ itemId: item.id, currency, gift: null });
+    const result = await purchase({ itemId: item.id, currency: "stars", gift: null });
     setBusy(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -105,7 +95,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
       return;
     }
     setBusy(true);
-    const result = await purchase({ itemId: item.id, currency, gift: details });
+    const result = await purchase({ itemId: item.id, currency: "stars", gift: details });
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
@@ -170,7 +160,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                 </a>
               )}
 
-              <CurrencyPicker item={item} currency={currency} onChange={setCurrency} starsOnly={live} />
+              <ItemPrice item={item} />
 
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <Button size="lg" variant="secondary" disabled={soldOut || !canBuy} onClick={() => setStep("gift")}>
@@ -262,7 +252,7 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
                   <Label htmlFor="gift-anonymous">Подарить анонимно</Label>
                 </div>
 
-                <CurrencyPicker item={item} currency={currency} onChange={setCurrency} starsOnly={live} />
+                <ItemPrice item={item} />
 
                 {error && (
                   <p role="alert" className="text-sm text-destructive">
@@ -327,46 +317,14 @@ export function ItemSheet({ item, onClose }: { item: Item | null; onClose: () =>
   );
 }
 
-function CurrencyPicker({
-  item,
-  currency,
-  onChange,
-  starsOnly = false,
-}: {
-  item: Item;
-  currency: Currency;
-  onChange: (currency: Currency) => void;
-  /** Live payments take Stars only for now. */
-  starsOnly?: boolean;
-}) {
-  const showTon = item.priceTon !== null && !starsOnly;
+function ItemPrice({ item }: { item: Item }) {
   const gramRate = useGramRate();
-  const option =
-    "flex flex-col items-center gap-0.5 rounded-xl border bg-card px-3 py-2 text-sm aria-pressed:border-primary aria-pressed:bg-accent";
   return (
     <div className="mt-4">
       <p className="mb-1.5 text-xs text-muted-foreground">Способ оплаты</p>
-      <div className={cn("grid gap-2", showTon ? "grid-cols-2" : "grid-cols-1")}>
-        <button
-          type="button"
-          aria-pressed={currency === "stars"}
-          onClick={() => onChange("stars")}
-          className={option}
-        >
+      <div className="flex flex-col items-center gap-0.5 rounded-xl border bg-card px-3 py-2 text-sm">
           <span className="text-xs text-muted-foreground">Telegram Stars</span>
           <StarsAmount value={item.priceStars} />
-        </button>
-        {showTon && item.priceTon !== null && (
-          <button
-            type="button"
-            aria-pressed={currency === "ton"}
-            onClick={() => onChange("ton")}
-            className={option}
-          >
-            <span className="text-xs text-muted-foreground">TON-кошелёк</span>
-            <TonAmount value={item.priceTon} />
-          </button>
-        )}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
         В GRAM: <GramAmount value={gramPrice(item.priceStars, gramRate)} /> · оплата в GRAM появится позже

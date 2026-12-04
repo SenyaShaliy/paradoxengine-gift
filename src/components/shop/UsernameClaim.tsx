@@ -4,17 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useShop } from "@/hooks/use-shop";
+import { useGramRate } from "@/hooks/use-catalog";
 import { availabilityLabel, usernameItem, type Item } from "@/lib/catalog";
 import {
   HANDLE_MAX,
   HANDLE_MIN,
   HANDLE_TIERS,
+  gramPrice,
   normalizeHandle,
   PRICE_BY_RARITY,
   remainingOf,
   validateHandle,
 } from "@/lib/shop-rules";
-import { ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
+import { GramAmount, ItemArt, RarityBadge, StarsAmount } from "./bits";
 
 const EXAMPLES = ["seka_boss", "legend", "cyber_courier", "defender"];
 
@@ -28,6 +30,7 @@ function lengthRange(index: number): string {
 /** The buyer types any name; a free one becomes a one-of-one NFT priced by its length. */
 export function UsernameClaim({ onOpen }: { onOpen: (item: Item) => void }) {
   const { state } = useShop();
+  const gramRate = useGramRate();
   const [raw, setRaw] = useState("");
 
   const handle = normalizeHandle(raw);
@@ -82,7 +85,7 @@ export function UsernameClaim({ onOpen }: { onOpen: (item: Item) => void }) {
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                   <StarsAmount value={item.priceStars} />
-                  {item.priceTon !== null && <TonAmount value={item.priceTon} />}
+                  <GramAmount value={gramPrice(item.priceStars, gramRate)} />
                 </div>
               </div>
             </div>
@@ -133,7 +136,7 @@ export function UsernameClaim({ onOpen }: { onOpen: (item: Item) => void }) {
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-0.5 sm:flex-row sm:gap-3">
                   <StarsAmount value={price.stars} />
-                  <TonAmount value={price.ton} />
+                  <GramAmount value={gramPrice(price.stars, gramRate)} />
                 </div>
               </li>
             );
