@@ -298,7 +298,7 @@ export async function loadRemoteCatalog(): Promise<RemoteCatalog> {
   return OWNER_API_URL ? fetchRemoteCatalog(OWNER_API_URL) : { collections: [], prices: {} };
 }
 
-async function adminRequest(method: "PUT" | "DELETE", path: string, key: string, body?: unknown) {
+async function adminRequest(method: "GET" | "PUT" | "DELETE", path: string, key: string, body?: unknown) {
   if (!OWNER_API_URL) throw new Error("Сервер ещё не подключён");
   let response: Response;
   try {
@@ -313,6 +313,7 @@ async function adminRequest(method: "PUT" | "DELETE", path: string, key: string,
   if (response.status === 401) throw new Error("Неверный ключ администратора");
   if (response.status === 429) throw new Error("Слишком много попыток — подождите минуту");
   if (!response.ok) throw new Error("Сервер отклонил запрос");
+  return response;
 }
 
 export function saveRemoteCollection(collection: RemoteCollection, key: string) {
@@ -326,4 +327,26 @@ export function deleteRemoteCollection(id: string, key: string) {
 /** Sets the Stars price of the given items; the other prices stay as they are. */
 export function saveStarsPrices(prices: StarsPrices, key: string) {
   return adminRequest("PUT", "prices", key, prices);
+}
+
+/** A buyer's request to receive a bought item as an NFT in their TON wallet. */
+export interface TransferRequest {
+  id: string;
+  itemId: string;
+  serial: number | null;
+  address: string;
+}
+
+const transferRequestsSchema = z.array(
+  z.object({ id: z.string(), itemId: z.string(), serial: z.number().nullable(), address: z.string() }),
+);
+
+export async function loadTransferRequests(key: string): Promise<TransferRequest[]> {
+  const response = await adminRequest("GET", "transfers", key);
+  return transferRequestsSchema.parse(await response.json());
+}
+
+/** The owner has sent the NFT from their wallet. */
+export function markTransferDone(id: string, key: string) {
+  return adminRequest("PUT", `transfers/${encodeURIComponent(id)}`, key);
 }

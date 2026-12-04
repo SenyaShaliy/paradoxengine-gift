@@ -110,4 +110,24 @@ describe("owner's shop storage", () => {
     const done = await call("POST", `orders/${created.data["id"]}/complete`, { chargeId: "c4" });
     expect(done.data["recipientId"]).toBe(555);
   });
+  it("takes one transfer request from the owner of an unpacked item and shows it to the admin only", async () => {
+    const created = await call("POST", "orders", {
+      userId: 700, userName: "Анна", itemId: "core", edition: 25, priceStars: 500, gift: null,
+    });
+    const done = await call("POST", `orders/${created.data["id"]}/complete`, { chargeId: "c-transfer" });
+    const giftId = done.data["gift"].id as string;
+    const address = "UQByhUkzzqdVSGC46heMo0zCrHeoHTAiKcgODpxNwnGiziHE";
+    await call("POST", `gifts/${giftId}`, { userId: 700, opened: true });
+
+    expect((await call("POST", "withdraw", { userId: 701, giftId, address })).data["ok"]).toBe(false);
+    expect((await call("POST", "withdraw", { userId: 700, giftId, address })).data["ok"]).toBe(true);
+    expect((await call("POST", "withdraw", { userId: 700, giftId, address })).data["ok"]).toBe(false);
+
+    const admin = (key: string, method = "GET", path = "") =>
+      fetch(`http://127.0.0.1:${PORT}/api/admin/transfers${path}`, { method, headers: { Authorization: `Bearer ${key}` } });
+    expect((await admin("wrong")).status).toBe(401);
+    expect(await (await admin(KEY)).json()).toEqual([{ id: giftId, itemId: "core", serial: 1, address }]);
+    expect((await admin(KEY, "PUT", `/${giftId}`)).status).toBe(200);
+    expect(await (await admin(KEY)).json()).toEqual([]);
+  });
 });

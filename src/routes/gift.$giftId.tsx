@@ -186,7 +186,7 @@ function Unboxing() {
         />
       )}
 
-      <MintDialog item={minting} onOpenChange={(o) => !o && setMinting(null)} />
+      <MintDialog item={minting} gift={gift ?? null} onOpenChange={(o) => !o && setMinting(null)} />
     </div>
   );
 }

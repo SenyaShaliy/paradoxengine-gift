@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  GRAM_RATE_KEY,
+  gramPrice,
+  gramRateOf,
+  parseGramRate,
+  transferError,
   activateUsername,
   applyPurchase,
   claimError,
@@ -236,5 +241,38 @@ describe("bot cards", () => {
     expect(purchaseCardText({ ...item, edition: null }, null)).toBe(
       "✅ Покупка оплачена\n\nHyper-Crystal\nEpic\n\nПредмет уже на вашей полке.",
     );
+  });
+});
+
+describe("GRAM price", () => {
+  it("follows the Stars price by the owner's rate: 100 Stars = 1.83 GRAM", () => {
+    expect(gramPrice(100, 1.83)).toBe(1.83);
+    expect(gramPrice(500, 1.83)).toBe(9.15);
+    expect(gramRateOf({})).toBe(1.83);
+    expect(gramRateOf({ [GRAM_RATE_KEY]: 250 })).toBe(2.5);
+  });
+
+  it("accepts a rate typed with a comma and rejects zero or text", () => {
+    expect(parseGramRate("1,83")).toBe(1.83);
+    expect(parseGramRate("0")).toBeNull();
+    expect(parseGramRate("abc")).toBeNull();
+  });
+});
+
+describe("transfer to a TON wallet", () => {
+  const owned = {
+    id: "g", itemId: "i", serial: 1, direction: "mine", senderName: "", recipient: null, note: "",
+    anonymous: false, currency: "stars", opened: true, delivery: null, transfer: "none",
+  } as const;
+
+  it("is open to the owner of an unpacked NFT, once", () => {
+    expect(transferError(owned, "nft")).toBeNull();
+    expect(transferError({ ...owned, transfer: "requested" }, "nft")).not.toBeNull();
+  });
+
+  it("is refused for a sent gift, an unopened gift and a sticker pack", () => {
+    expect(transferError({ ...owned, direction: "sent" }, "nft")).not.toBeNull();
+    expect(transferError({ ...owned, opened: false }, "nft")).not.toBeNull();
+    expect(transferError(owned, "pack")).not.toBeNull();
   });
 });

@@ -49,6 +49,8 @@ export interface Gift {
   opened: boolean;
   /** How a paid gift reaches its recipient; null for trial purchases and for one's own items. */
   delivery: GiftDelivery | null;
+  /** Moving the item to the owner's TON wallet: asked for, or already sent by the shop. */
+  transfer: TransferStatus;
 }
 
 export interface ShopState {
@@ -216,6 +218,7 @@ export function applyPurchase(
     currency,
     opened: false,
     delivery: null,
+    transfer: "none",
   };
 
   return {
@@ -326,6 +329,8 @@ export interface StoredGift {
   /** Secret part of the gift link; null for a purchase made for oneself. */
   token: string | null;
   delivered: boolean;
+  /** Set once the owner asks to move the item to a TON wallet. */
+  transfer?: { address: string; done: boolean };
 }
 
 export function giftLink(miniAppLink: string, token: string): string {
@@ -367,6 +372,7 @@ export function giftForViewer(record: StoredGift, viewerId: number, miniAppLink:
     anonymous: record.anonymous,
     currency: "stars",
     opened: record.opened,
+    transfer: record.transfer ? (record.transfer.done ? "done" : "requested") : "none",
     delivery:
       isSender && record.token !== null
         ? {
@@ -391,3 +397,48 @@ export type ShopSnapshot =
       /** Gift created by the order asked about; null while its payment is not confirmed. */
       orderGiftId: string | null;
     };
+
+// ---- GRAM: shown next to the Stars price, converted by the rate the owner sets at /admin. ----
+
+/** The rate is kept with the Stars prices under this key, as hundredths of GRAM per 100 Stars. */
+export const GRAM_RATE_KEY = "gram-per-100-stars-x100";
+export const GRAM_PER_100_STARS_DEFAULT = 1.83;
+
+/** What the owner typed as "100 Stars = … GRAM": 0.01…1000 with up to two decimals, or null. */
+export function parseGramRate(raw: string): number | null {
+  const text = raw.trim().replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) return null;
+  const value = Number(text);
+  return value >= 0.01 && value <= 1000 ? value : null;
+}
+
+export function gramRateOf(prices: StarsPrices): number {
+  const stored = Object.hasOwn(prices, GRAM_RATE_KEY) ? prices[GRAM_RATE_KEY] : undefined;
+  return stored === undefined ? GRAM_PER_100_STARS_DEFAULT : stored / 100;
+}
+
+/** Price in GRAM of a Stars price, to the hundredth. */
+export function gramPrice(stars: number, gramPer100Stars: number): number {
+  return Math.round(stars * gramPer100Stars) / 100;
+}
+
+export function formatGram(value: number): string {
+  return value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+}
+
+// ---- Moving an item to a TON wallet: the owner of the item asks, the shop sends the NFT. ----
+
+export type TransferStatus = "none" | "requested" | "done";
+export const TON_ADDRESS = /^(?:[A-Za-z0-9_-]{48}|-?\d:[0-9a-fA-F]{64})$/;
+
+/** Why this gift cannot be asked out to a wallet; null when it can. */
+export function transferError(
+  gift: Gift | undefined,
+  kind: "nft" | "pack" | "username" | undefined,
+): string | null {
+  if (!gift || gift.direction !== "mine") return "Этот предмет вам не принадлежит";
+  if (!gift.opened) return "Сначала откройте подарок";
+  if (kind === undefined || kind === "pack") return "Этот предмет нельзя перенести в TON";
+  if (gift.transfer !== "none") return "Заявка на перенос уже отправлена";
+  return null;
+}

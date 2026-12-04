@@ -1,8 +1,9 @@
 import type { PointerEvent } from "react";
 
 import type { Item } from "@/lib/catalog";
-import { editionLabel } from "@/lib/shop-rules";
-import { ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
+import { useGramRate } from "@/hooks/use-catalog";
+import { editionLabel, gramPrice } from "@/lib/shop-rules";
+import { GramAmount, ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
 
 export function tilt(event: PointerEvent<HTMLElement>) {
   if (event.pointerType !== "mouse") return;
@@ -30,6 +31,7 @@ export function ItemCard({
   priority: boolean;
   onOpen: () => void;
 }) {
+  const gramRate = useGramRate();
   const soldOut = remaining === 0;
   return (
     <button
@@ -51,6 +53,7 @@ export function ItemCard({
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-sm">
           <StarsAmount value={item.priceStars} />
+          <GramAmount value={gramPrice(item.priceStars, gramRate)} />
           {item.priceTon !== null && <TonAmount value={item.priceTon} />}
         </div>
       </div>

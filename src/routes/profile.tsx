@@ -10,7 +10,7 @@ import { MintDialog } from "@/components/shop/MintDialog";
 import { Button } from "@/components/ui/button";
 import { useShop } from "@/hooks/use-shop";
 import { useCatalog } from "@/hooks/use-catalog";
-import { findItem, ownershipLabel, type Item } from "@/lib/catalog";
+import { findItem, ownershipLabel } from "@/lib/catalog";
 import { handleOfItemId } from "@/lib/shop-rules";
 
 export const Route = createFileRoute("/profile")({
@@ -30,7 +30,8 @@ export const Route = createFileRoute("/profile")({
 function Profile() {
   const { state, userName, setActiveUsername, shareGift } = useShop();
   const catalog = useCatalog();
-  const [minting, setMinting] = useState<Item | null>(null);
+  const [mintingId, setMintingId] = useState<string | null>(null);
+  const minting = state.gifts.find((g) => g.id === mintingId) ?? null;
 
   const mine = state.gifts.filter((g) => g.direction === "mine");
   const sent = state.gifts.filter((g) => g.direction === "sent");
@@ -111,9 +112,9 @@ function Profile() {
                         size="sm"
                         variant="secondary"
                         className={item.kind === "username" ? "mt-2" : "mt-3"}
-                        onClick={() => setMinting(item)}
+                        onClick={() => setMintingId(gift.id)}
                       >
-                        Перенести в TON
+                        {gift.transfer === "none" ? "Перенести в TON" : gift.transfer === "done" ? "В кошельке 💎" : "Заявка отправлена"}
                       </Button>
                     )}
                   </>
@@ -182,7 +183,11 @@ function Profile() {
         </section>
       )}
 
-      <MintDialog item={minting} onOpenChange={(open) => !open && setMinting(null)} />
+      <MintDialog
+        gift={minting}
+        item={minting ? (findItem(catalog, minting.itemId) ?? null) : null}
+        onOpenChange={(open) => !open && setMintingId(null)}
+      />
     </AppShell>
   );
 }

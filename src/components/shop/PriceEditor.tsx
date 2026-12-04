@@ -8,10 +8,14 @@ import { ItemArt, RarityBadge } from "@/components/shop/bits";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useCatalog } from "@/hooks/use-catalog";
+import { useCatalog, useGramRate } from "@/hooks/use-catalog";
 import { saveStarsPrices } from "@/lib/collection-import";
 import { OWNER_API_URL } from "@/lib/owner-server";
 import {
+  formatGram,
+  GRAM_RATE_KEY,
+  gramPrice,
+  parseGramRate,
   parseStarsPrice,
   RARITY_LABEL,
   STARS_PRICE_MAX,
@@ -31,6 +35,12 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
   // Only the fields the owner touched, as typed; the rest show the current price.
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
+  // "100 Stars = … GRAM": every GRAM price follows the Stars price by this rate.
+  const savedRate = useGramRate();
+  const [rateDraft, setRateDraft] = useState<string | null>(null);
+  const typedRate = rateDraft === null ? savedRate : parseGramRate(rateDraft);
+  const rate = typedRate ?? savedRate;
+  const rateChanged = rateDraft !== null && typedRate !== savedRate;
 
   const items = catalog.items.filter((item) => item.collection === collectionId);
   const rarities = RARITY_ORDER.filter((rarity) => items.some((item) => item.rarity === rarity));
@@ -39,12 +49,15 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
     return typed !== undefined && parseStarsPrice(typed) !== item.priceStars;
   });
 
+  const changesCount = changed.length + (rateChanged ? 1 : 0);
+
   const save = useMutation({
     mutationFn: (prices: StarsPrices) => saveStarsPrices(prices, adminKey),
     onSuccess: async () => {
       toast.success("Цены сохранены");
       await router.invalidate();
       setDraft({});
+      setRateDraft(null);
     },
     onError: (e) => setError(e.message),
   });
@@ -59,6 +72,10 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
         );
       prices[item.id] = price;
     }
+    if (rateChanged) {
+      if (typedRate === null) return setError("Курс — число от 0,01 до 1000, не больше двух знаков после запятой");
+      prices[GRAM_RATE_KEY] = Math.round(typedRate * 100);
+    }
     if (!adminKey) return setError("Введите ключ администратора");
     setError(null);
     save.mutate(prices);
@@ -67,13 +84,25 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
   return (
     <section aria-labelledby="prices" className="mt-8">
       <h2 id="prices" className="font-display text-lg font-bold tracking-tight">
-        Цены в Stars
+        Цены в Stars и GRAM
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Выберите коллекцию и укажите цену каждой карточки. Покупателю выставляется счёт на эту сумму.
+        Выберите коллекцию и укажите цену каждой карточки. Счёт выставляется в Stars; цена в GRAM считается по курсу сама.
       </p>
 
       <div className="mt-3 rounded-3xl border bg-card p-4 sm:p-5">
+        <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b pb-4">
+          <Label htmlFor="gram-rate" className="min-w-0">
+            Курс: 100 ⭐ = … GRAM
+          </Label>
+          <Input
+            id="gram-rate"
+            inputMode="decimal"
+            className={priceField}
+            value={rateDraft ?? String(savedRate)}
+            onChange={(e) => setRateDraft(e.target.value)}
+          />
+        </div>
         <div className="grid gap-1.5">
           <Label htmlFor="price-collection">Коллекция</Label>
           <select
@@ -141,6 +170,9 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
                   {item.edition !== null && (
                     <span className="text-xs text-muted-foreground">тираж {item.edition}</span>
                   )}
+                  <span className="text-xs text-ton">
+                    {formatGram(gramPrice(parseStarsPrice(draft[item.id] ?? "") ?? item.priceStars, rate))} GRAM
+                  </span>
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
@@ -177,11 +209,11 @@ export function PriceEditor({ adminKey, onAdminKey }: { adminKey: string; onAdmi
           <Button
             type="button"
             onClick={onSave}
-            disabled={!OWNER_API_URL || save.isPending || changed.length === 0}
+            disabled={!OWNER_API_URL || save.isPending || changesCount === 0}
             className="bg-gradient-primary shadow-neon"
           >
             {save.isPending && <Loader2 className="animate-spin" aria-hidden />}
-            {changed.length === 0 ? "Изменений нет" : `Сохранить цены (${changed.length})`}
+            {changesCount === 0 ? "Изменений нет" : `Сохранить цены (${changesCount})`}
           </Button>
         </div>
       </div>

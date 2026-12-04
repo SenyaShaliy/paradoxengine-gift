@@ -54,3 +54,5 @@ use the editor.
 - Telegram Bot API calls go to `TELEGRAM_API_URL` when set (a relay).
 - Own (off-chain) items are the `OPENING` list in `catalog.ts` with the owner's explicit prices and editions (`opening-catalog.test.ts`); `edition: null` = unlimited.
 - Animated artwork is CSS only: `effects` → `.fx-*` layers in `ItemArt`. Why: no video to host.
+- GRAM: display-only, `gramPrice` from Stars; rate stored under `GRAM_RATE_KEY`.
+- «Перенести в TON» only records a request (`transferError`); the owner sends the NFT, marks it at `/admin`.

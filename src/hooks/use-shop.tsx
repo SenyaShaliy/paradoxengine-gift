@@ -98,6 +98,8 @@ interface ShopContextValue {
   markOpened: (giftId: string) => void;
   /** Makes an owned NFT username the user's active name. */
   setActiveUsername: (giftId: string) => Promise<ActionOutcome>;
+  /** Asks the shop to send the item as an NFT to the connected wallet. */
+  requestTransfer: (giftId: string) => Promise<ActionOutcome>;
   /** Opens Telegram's chat picker with the gift link, for the sender to forward. */
   shareGift: (gift: Gift) => void;
 }
@@ -326,6 +328,24 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     [mode],
   );
 
+  const requestTransfer = useCallback<ShopContextValue["requestTransfer"]>(
+    async (giftId) => {
+      if (mode !== "live") return { ok: false, error: "Перенос работает в магазине, открытом в Telegram" };
+      if (!walletAddress) return { ok: false, error: "Подключите TON-кошелёк" };
+      try {
+        await shopFetch("transfer", initDataRef.current, { giftId, address: walletAddress });
+      } catch (error) {
+        return { ok: false, error: messageOf(error) };
+      }
+      setState((prev) => ({
+        ...prev,
+        gifts: prev.gifts.map((g) => (g.id === giftId ? { ...g, transfer: "requested" } : g)),
+      }));
+      return { ok: true };
+    },
+    [mode, walletAddress],
+  );
+
   const shareGift = useCallback((gift: Gift) => {
     if (!gift.delivery) return;
     const text = [giftMessageText(gift.senderName, gift.anonymous), gift.note && `«${gift.note}»`]
@@ -349,9 +369,10 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       purchase,
       markOpened,
       setActiveUsername,
+      requestTransfer,
       shareGift,
     }),
-    [mode, state, userName, walletAddress, tonBalance, connectWallet, disconnectWallet, purchase, markOpened, setActiveUsername, shareGift],
+    [mode, state, userName, walletAddress, tonBalance, connectWallet, disconnectWallet, purchase, markOpened, setActiveUsername, requestTransfer, shareGift],
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

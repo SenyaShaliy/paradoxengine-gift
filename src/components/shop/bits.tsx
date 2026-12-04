@@ -1,3 +1,4 @@
+import { formatGram } from "@/lib/shop-rules";
 import { Gem, Star } from "lucide-react";
 
 import type { Item } from "@/lib/catalog";
@@ -24,6 +25,15 @@ export function StarsAmount({ value, className }: { value: number; className?: s
       <Star className="size-3.5 fill-current" aria-hidden />
       {formatStars(value)}
       <span className="sr-only">звёзд</span>
+    </span>
+  );
+}
+
+export function GramAmount({ value, className }: { value: number; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1 font-semibold text-ton", className)}>
+      {formatGram(value)}
+      <span className="text-[0.8em] font-medium">GRAM</span>
     </span>
   );
 }

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/shop/AppShell";
 import { ItemArt, RarityBadge } from "@/components/shop/bits";
 import { PriceEditor } from "@/components/shop/PriceEditor";
+import { TransferRequests } from "@/components/shop/TransferRequests";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -332,6 +333,7 @@ function Admin() {
       </section>
 
       <PriceEditor adminKey={key} onAdminKey={setKey} />
+      <TransferRequests adminKey={key} />
     </AppShell>
   );
 }

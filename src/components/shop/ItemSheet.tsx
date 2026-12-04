@@ -27,7 +27,9 @@ import {
   type Gift,
 } from "@/lib/shop-rules";
 import { cn } from "@/lib/utils";
-import { ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
+import { useGramRate } from "@/hooks/use-catalog";
+import { gramPrice } from "@/lib/shop-rules";
+import { GramAmount, ItemArt, RarityBadge, StarsAmount, TonAmount } from "./bits";
 
 type Step = "details" | "gift" | "sent";
 
@@ -338,6 +340,7 @@ function CurrencyPicker({
   starsOnly?: boolean;
 }) {
   const showTon = item.priceTon !== null && !starsOnly;
+  const gramRate = useGramRate();
   const option =
     "flex flex-col items-center gap-0.5 rounded-xl border bg-card px-3 py-2 text-sm aria-pressed:border-primary aria-pressed:bg-accent";
   return (
@@ -365,6 +368,9 @@ function CurrencyPicker({
           </button>
         )}
       </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        В GRAM: <GramAmount value={gramPrice(item.priceStars, gramRate)} /> · оплата в GRAM появится позже
+      </p>
     </div>
   );
 }

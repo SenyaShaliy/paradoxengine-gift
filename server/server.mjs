@@ -213,6 +213,19 @@ async function shopApi(request, response, path, query) {
     return send(response, 200, { ok });
   }
 
+  if (route === "POST withdraw") {
+    const valid = userId(body.userId) && text(body.giftId, 36, 36) && text(body.address, 67, 48);
+    if (!valid) return send(response, 400, { error: "invalid withdraw" });
+    // Only the owner of an unpacked item asks, and only once.
+    const ok = await updateShop((shop) => {
+      const gift = shop.gifts.find((g) => g.id === body.giftId);
+      if (!gift || gift.ownerId !== body.userId || !gift.opened || gift.transfer) return false;
+      gift.transfer = { address: body.address, requestedAt: Date.now(), done: false };
+      return true;
+    });
+    return send(response, 200, { ok });
+  }
+
   if (route === "POST active-handle") {
     if (!userId(body.userId) || !text(body.handle, 32, 1)) return send(response, 400, { error: "invalid handle" });
     await updateShop((shop) => {
@@ -357,6 +370,30 @@ const server = createServer(async (request, response) => {
       queue = run.catch(() => {});
       await run;
       return full ? send(response, 400, { error: "too many prices" }) : send(response, 200, { ok: true });
+    }
+
+    // Requests to move a bought item to a TON wallet: the owner reads them and marks the sent ones.
+    const transfer = pathname.match(/^\/api\/admin\/transfers(?:\/([0-9a-f-]{36}))?$/);
+    if (transfer && (transfer[1] ? request.method === "PUT" : request.method === "GET")) {
+      const ip = request.socket.remoteAddress ?? "";
+      if (blocked(ip)) return send(response, 429, { error: "too many attempts" });
+      if (!isAdmin(request)) {
+        noteFailure(ip);
+        return send(response, 401, { error: "unauthorized" });
+      }
+      if (!transfer[1]) {
+        const pending = (await readShop()).gifts
+          .filter((g) => g.transfer && !g.transfer.done)
+          .map((g) => ({ id: g.id, itemId: g.itemId, serial: g.serial, address: g.transfer.address }));
+        return send(response, 200, pending);
+      }
+      const ok = await updateShop((shop) => {
+        const gift = shop.gifts.find((g) => g.id === transfer[1]);
+        if (!gift?.transfer) return false;
+        gift.transfer.done = true;
+        return true;
+      });
+      return send(response, ok ? 200 : 404, { ok });
     }
 
     const admin = pathname.match(/^\/api\/admin\/collections\/(c-[A-Za-z0-9_-]{48})$/);

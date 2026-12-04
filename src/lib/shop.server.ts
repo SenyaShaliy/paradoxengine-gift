@@ -18,6 +18,7 @@ import {
   type ShopSnapshot,
   type StoredGift,
 } from "./shop-rules";
+import { TON_ADDRESS, transferError } from "./shop-rules";
 import { sameText, verifyInitData, webhookSecret, type TelegramUser } from "./telegram-auth";
 
 interface BotConfig {
@@ -176,6 +177,7 @@ const invoiceInput = z.object({
 });
 const claimInput = z.object({ token: z.string().regex(/^[A-Za-z0-9_-]{16,48}$/) });
 const giftInput = z.object({ giftId: z.string().min(1).max(64) });
+const transferInput = z.object({ giftId: z.string().length(36), address: z.string().regex(TON_ADDRESS) });
 
 export async function shopAction(action: string, request: Request): Promise<Response> {
   const config = botConfig();
@@ -255,6 +257,20 @@ export async function shopAction(action: string, request: Request): Promise<Resp
       if (!result.ok) return fail(403, result.error);
       await storage(config, "POST", "active-handle", { userId: user.id, handle: result.state.activeHandle });
       return json({ ok: true });
+    }
+
+    if (action === "transfer") {
+      const input = transferInput.safeParse(body);
+      if (!input.success) return fail(400, "Подключите TON-кошелёк");
+      const [state, catalog] = await Promise.all([loadState(config, user), serverCatalog(config)]);
+      const record = state.gifts.find((g) => g.id === input.data.giftId);
+      const gift = record && giftForViewer(record, user.id, config.appLink);
+      const error = transferError(gift, gift && findItem(catalog, gift.itemId)?.kind);
+      if (error) return fail(403, error);
+      const saved = await storage<{ ok: boolean }>(config, "POST", "withdraw", {
+        userId: user.id, giftId: input.data.giftId, address: input.data.address,
+      });
+      return saved.ok ? json({ ok: true }) : fail(409, "Заявка на перенос уже отправлена");
     }
 
     return fail(404, "Неизвестное действие");
